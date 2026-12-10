@@ -457,4 +457,5 @@ gSpecials::
 	def_special DMVShowFaceDame
 	def_special DMVShowFaceDJPostBattle
 	def_special DMVHideFace
+	def_special DMVOpenTestCodeScreen
 gSpecialsEnd::
