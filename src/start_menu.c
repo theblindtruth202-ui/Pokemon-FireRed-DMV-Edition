@@ -414,6 +414,20 @@ void ShowStartMenu(void)
 
 static bool8 StartCB_HandleInput(void)
 {
+    // DMV developer-only shortcut: hold L+R and press SELECT while the
+    // TBT Phone is open. No entry is added to the normal game's menu.
+    if (!MenuHelpers_IsLinkActive()
+     && InUnionRoom() != TRUE
+     && !GetSafariZoneFlag()
+     && (gMain.heldKeys & (L_BUTTON | R_BUTTON)) == (L_BUTTON | R_BUTTON)
+     && JOY_NEW(SELECT_BUTTON))
+    {
+        DestroyHelpMessageWindow_();
+        CloseStartMenu();
+        ScriptContext_SetupScript(EventScript_DMVTestCodeEntry);
+        return TRUE;
+    }
+
     if (JOY_NEW(DPAD_UP))
     {
         PlaySE(SE_SELECT);
