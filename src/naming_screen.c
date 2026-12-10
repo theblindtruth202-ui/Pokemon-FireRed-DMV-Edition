@@ -2119,6 +2119,17 @@ static const struct NamingScreenTemplate sRivalNamingScreenTemplate = {
     .title = gText_RivalsName,
 };
 
+// DMV development-only test-code screen.  Never writes to player/rival names.
+static const u8 sDmvTestCodeTitle[] = _("DMV TEST CODE");
+static const struct NamingScreenTemplate sDmvTestCodeNamingScreenTemplate = {
+    .copyExistingString = FALSE,
+    .maxChars = 4,
+    .iconFunction = 0,
+    .addGenderIcon = 0,
+    .initialPage = KBPAGE_SYMBOLS,
+    .title = sDmvTestCodeTitle,
+};
+
 static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
 {
     [NAMING_SCREEN_PLAYER]     = &sPlayerNamingScreenTemplate,
@@ -2126,6 +2137,7 @@ static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
     [NAMING_SCREEN_CAUGHT_MON] = &sMonNamingScreenTemplate,
     [NAMING_SCREEN_NICKNAME]   = &sMonNamingScreenTemplate,
     [NAMING_SCREEN_RIVAL]      = &sRivalNamingScreenTemplate,
+    [NAMING_SCREEN_DMV_TEST_CODE] = &sDmvTestCodeNamingScreenTemplate,
 };
 
 static const struct OamData sOam_8x8 = {
