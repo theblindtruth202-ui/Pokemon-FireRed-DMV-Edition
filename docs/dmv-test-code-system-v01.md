@@ -1,0 +1,74 @@
+# DMV Edition — Developer Test Codes v0.1
+
+**Status:** Source implemented on isolated branch; **not yet compiled or tested in RetroArch/Xbox**.
+
+**Branch:** `dev/dmv-test-codes-v01`; based on `dev/dmv-v05-artwork` at `1965687f10ceea3eb07ae4e2004854635fd06ebf`.
+
+## Purpose
+Enable the developer to type a short code in-game and go directly to a test location. Stop requiring hours of story replay just to inspect sprite, terrain, dialogue, battle or encounter work.
+
+## Activation on a development build
+
+1. Start a **separate TEST save** (or create a RetroArch save state).
+2. Open **TBT PHONE** (Start menu) while walking in the overworld.
+3. **Hold L and R; press SELECT**. Disabled during link/Union Room and Safari Zone play.
+4. Read the warning, select **YES**.
+5. Use the numeric-first 4-character keyboard headed **DMV TEST CODE**.
+6. Enter a code, select **OK**; the game uses the original event-script warp system.
+7. Invalid code: display warning; do not warp.
+
+## Code book
+
+| Code | DMV location | Original FireRed map | Warp anchor |
+| --- | --- | --- | --- |
+| 1000 | Anacostia | MAP_PALLET_TOWN | existing warp 0 |
+| 1001 | Professor Oak's laboratory | MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB | existing warp 0 |
+| 1100 | Brookland | MAP_PEWTER_CITY | existing warp 0 |
+| 1200 | Takoma | MAP_CERULEAN_CITY | existing warp 0 |
+| 1300 | Navy Yard | MAP_VERMILION_CITY | existing warp 0 |
+| 1400 | U Street | MAP_CELADON_CITY | existing warp 0 |
+| 1500 | Deanwood | MAP_LAVENDER_TOWN | existing warp 0 |
+| 1600 | Oxon Hill | MAP_FUCHSIA_CITY | existing warp 0 |
+| 1700 | National Harbor | MAP_CINNABAR_ISLAND | existing warp 0 |
+| 1800 | Capitol Hill / League | MAP_INDIGO_PLATEAU_EXTERIOR | existing warp 0 |
+| 1900 | Clarendon | MAP_SAFFRON_CITY | existing warp 0 |
+
+## Safety, limits, and regression policy
+
+- The first version modifies **location only**. It must never grant Pokémon, badges, HMs, items, flags, encounter changes or edit the saved player/rival names.
+- **These are map checkpoints, not fully initialized story scenarios.** If a scene needs badges, story flags, quest progress or a special team, a separate controlled scenario code must be designed, tested and approved.
+- Do not save over a normal playthrough after using a developer warp. Use a disposable test save, separate battery save or save state.
+- Code input is not a password or security system; it is a development convenience. Production releases must remove or disable the shortcut.
+- Current code is on a development branch, not master, and has **no validated GBA build or Xbox playtest evidence**.
+- The route IDs use existing warp-event 0 at each map; these spawn points need in-game collision/transition checks before marking as passed.
+
+## Test acceptance checklist
+
+| ID | Test | Expected | Status |
+| --- | --- | --- | --- |
+| TC-01 | Open start menu normally | Standard TBT Phone features unaffected | Untested |
+| TC-02 | L+R+SELECT in normal overworld | Opens confirmation, then numeric code keyboard | Untested |
+| TC-03 | Cancel at confirmation | Stay at original map and retain all save data | Untested |
+| TC-04 | Enter 1001 | Arrive at Oak laboratory entry without corrupting the lab story | Untested |
+| TC-05 | Enter 1200 | Arrive at Takoma safely; preserve party and inventory | Untested |
+| TC-06 | Enter 1000 after a code | Can return to Anacostia | Untested |
+| TC-07 | Enter 9999 | Show invalid message; stay at original location | Untested |
+| TC-08 | Activate in link/Safari | Shortcut not available | Untested |
+| TC-09 | Test all 11 destinations | Spawn on walkable tiles, no forced transitions/softlocks | Untested |
+| TC-10 | Original starter randomization | Randomized species and DJ rival party unchanged | Untested |
+| TC-11 | Save/load disposable test save | No damage to standard save behavior | Untested |
+| TC-12 | Character art v0.5 | No regressions in portraits/palettes/animations | Untested |
+
+## Next phase — Scene-specific codes (not implemented)
+
+Reserve `2xxx` for **feature scenarios**, never hand out flags until the scenario is individually analyzed. Examples: starter selection with a clean starting state, first DJ battle preconfigured, post-battle portrait, early gym encounter, late rival battle. Each scenario must define: map, coordinates, required quest flags/vars, party and items, expected behavior, reset operation, a separate testing save, build SHA, and a regression test. A code registry in the Master Development Workbook will be the source of truth.
+
+## Source files
+
+- `src/start_menu.c` — activation shortcut without adding a permanent menu item
+- `include/naming_screen.h` and `src/naming_screen.c` — dedicated four-digit numeric input screen
+- `src/field_specials.c`, `include/field_specials.h` — code-to-ID resolver
+- `data/scripts/dmv_test_codes.inc` — confirmation, validation and warp scripts
+- `data/event_scripts.s`, `data/specials.inc`, `include/event_scripts.h` — symbol registration
+
+**Build gate:** Code review → compile from `dev/dmv-test-codes-v01` → run static checks and map-code registry checks → test on Xbox → capture screenshots and outcomes → only then consider integrating into later DMV test builds.
