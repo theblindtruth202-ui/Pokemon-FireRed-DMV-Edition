@@ -35,9 +35,9 @@ Enable the developer to type a short code in-game and go directly to a test loca
 
 ## Safety, limits, and regression policy
 
-- The first version modifies **location only**. It must never grant Pokémon, badges, HMs, items, flags, encounter changes or edit the saved player/rival names.
+- The first version's **code handlers** only request warps: they do not directly award Pokémon, badges, HMs, items or edit player/rival names. **Important:** entering a destination can run FireRed's normal map-enter scripts, which may automatically change story flags or trigger cutscenes. Never assume a warp is save-state-neutral.
 - **These are map checkpoints, not fully initialized story scenarios.** If a scene needs badges, story flags, quest progress or a special team, a separate controlled scenario code must be designed, tested and approved.
-- Do not save over a normal playthrough after using a developer warp. Use a disposable test save, separate battery save or save state.
+- Do not save over a normal playthrough after using a developer warp. Use a disposable test save, separate battery save or save state. Map-enter events can indirectly alter progression.
 - Code input is not a password or security system; it is a development convenience. Production releases must remove or disable the shortcut.
 - Current code is on a development branch, not master, and has **no validated GBA build or Xbox playtest evidence**.
 - The route IDs use existing warp-event 0 at each map; these spawn points need in-game collision/transition checks before marking as passed.
