@@ -5,10 +5,10 @@
 #ifndef GUARD_EVENT_SCRIPTS_H
 #define GUARD_EVENT_SCRIPTS_H
 
+#include "global.h"
+
 // DMV development-only test code entry point for the TBT Phone.
 extern const u8 EventScript_DMVTestCodeEntry[];
-
-#include "global.h"
 
 extern const u8 gTVBravoTrainerText00[];
 extern const u8 gTVBravoTrainerText01[];
