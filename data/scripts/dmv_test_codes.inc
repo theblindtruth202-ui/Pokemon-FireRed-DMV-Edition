@@ -96,11 +96,11 @@ EventScript_DMVTestCode_Clarendon::
     end
 
 Text_DMVTestCodeWarning::
-    .string "DEVELOPER TEST CODES!\\p"
-    .string "Warping skips normal travel.\\n"
-    .string "Use a separate test save.\\p"
+    .string "DEVELOPER TEST CODES!\p"
+    .string "Warping skips normal travel.\n"
+    .string "Use a separate test save.\p"
     .string "Enter a 4-digit code?$"
 
 Text_DMVTestCodeInvalid::
-    .string "Code not recognized.\\p"
+    .string "Code not recognized.\p"
     .string "Nothing was changed.$"
