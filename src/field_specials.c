@@ -2707,30 +2707,43 @@ void DMVShowFaceDJPostBattle(void)
 // DMV developer test-code terminal.  Available only in development builds.
 // Entering a code never awards badges, items, Pokemon, or sets story flags.
 // VAR_RESULT is consumed by EventScript_DMVTestCodeEntry.
+// Encoded 4-digit codes must live in static storage: _("...") is an initializer, not a C expression.
+static const u8 sDMVTestCode1000[] = _("1000");
+static const u8 sDMVTestCode1001[] = _("1001");
+static const u8 sDMVTestCode1100[] = _("1100");
+static const u8 sDMVTestCode1200[] = _("1200");
+static const u8 sDMVTestCode1300[] = _("1300");
+static const u8 sDMVTestCode1400[] = _("1400");
+static const u8 sDMVTestCode1500[] = _("1500");
+static const u8 sDMVTestCode1600[] = _("1600");
+static const u8 sDMVTestCode1700[] = _("1700");
+static const u8 sDMVTestCode1800[] = _("1800");
+static const u8 sDMVTestCode1900[] = _("1900");
+
 static void DMVTestCodeInputCallback(void)
 {
     gSpecialVar_Result = 0;
-    if (StringCompare(gStringVar1, _("1000")) == 0)
+    if (StringCompare(gStringVar1, sDMVTestCode1000) == 0)
         gSpecialVar_Result = 1000;  // Anacostia
-    else if (StringCompare(gStringVar1, _("1001")) == 0)
+    else if (StringCompare(gStringVar1, sDMVTestCode1001) == 0)
         gSpecialVar_Result = 1001;  // Oak lab
-    else if (StringCompare(gStringVar1, _("1100")) == 0)
+    else if (StringCompare(gStringVar1, sDMVTestCode1100) == 0)
         gSpecialVar_Result = 1100;  // Brookland
-    else if (StringCompare(gStringVar1, _("1200")) == 0)
+    else if (StringCompare(gStringVar1, sDMVTestCode1200) == 0)
         gSpecialVar_Result = 1200;  // Takoma
-    else if (StringCompare(gStringVar1, _("1300")) == 0)
+    else if (StringCompare(gStringVar1, sDMVTestCode1300) == 0)
         gSpecialVar_Result = 1300;  // Navy Yard
-    else if (StringCompare(gStringVar1, _("1400")) == 0)
+    else if (StringCompare(gStringVar1, sDMVTestCode1400) == 0)
         gSpecialVar_Result = 1400;  // U Street
-    else if (StringCompare(gStringVar1, _("1500")) == 0)
+    else if (StringCompare(gStringVar1, sDMVTestCode1500) == 0)
         gSpecialVar_Result = 1500;  // Deanwood
-    else if (StringCompare(gStringVar1, _("1600")) == 0)
+    else if (StringCompare(gStringVar1, sDMVTestCode1600) == 0)
         gSpecialVar_Result = 1600;  // Oxon Hill
-    else if (StringCompare(gStringVar1, _("1700")) == 0)
+    else if (StringCompare(gStringVar1, sDMVTestCode1700) == 0)
         gSpecialVar_Result = 1700;  // National Harbor
-    else if (StringCompare(gStringVar1, _("1800")) == 0)
+    else if (StringCompare(gStringVar1, sDMVTestCode1800) == 0)
         gSpecialVar_Result = 1800;  // Capitol Hill / League
-    else if (StringCompare(gStringVar1, _("1900")) == 0)
+    else if (StringCompare(gStringVar1, sDMVTestCode1900) == 0)
         gSpecialVar_Result = 1900;  // Clarendon
 
     CB2_ReturnToFieldContinueScriptPlayMapMusic();
