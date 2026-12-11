@@ -46,7 +46,7 @@ VermilionCity_Text_PokemonFanClubSign::
     .string "All POKéMON fans welcome!$"
 
 VermilionCity_Text_GymSign::
-    .string "VERMILION CITY POKéMON GYM\n"
+    .string "U.S. NAVY MEMORIAL GYM\n"
     .string "LEADER: LT. SURGE\l"
     .string "The Lightning American!$"
 

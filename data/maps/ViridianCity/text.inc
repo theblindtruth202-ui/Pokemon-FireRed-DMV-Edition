@@ -118,7 +118,7 @@ ViridianCity_Text_MovesLimitedByPP::
     .string "POKéMON at a HOSPITAL.$"
 
 ViridianCity_Text_GymSign::
-    .string "VIRIDIAN CITY POKéMON GYM$"
+    .string "WASHINGTON MONUMENT GYM$"
 
 ViridianCity_Text_GymDoorsAreLocked::
     .string "VIRIDIAN GYM's doors are locked…$"
