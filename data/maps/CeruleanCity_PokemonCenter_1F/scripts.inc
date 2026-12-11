@@ -33,3 +33,20 @@ CeruleanCity_PokemonCenter_1F_EventScript_Youngster::
 CeruleanCity_PokemonCenter_1F_EventScript_Lass::
 	msgbox CeruleanCity_PokemonCenter_1F_Text_TryTradingUpstairs, MSGBOX_NPC
 	end
+
+DMVFieldReport_MR_MIME::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_NATIONAL_DEX, DMVFieldReport_Locked
+	setvar VAR_0x8004, SPECIES_MR_MIME
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_Done
+	bufferspeciesname STR_VAR_1, SPECIES_MR_MIME
+	msgbox DMVFieldReport_Text_Gift, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DMVFieldReport_End
+	givemon SPECIES_MR_MIME, 25
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, DMVFieldReport_ToPC
+	msgbox DMVFieldReport_Text_Joined
+	goto DMVFieldReport_End
+	end

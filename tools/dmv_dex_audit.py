@@ -36,7 +36,7 @@ def main():
     scripts = defaultdict(set)
     for path in sorted((ROOT / "data/maps").glob("*/scripts.inc")):
         for action, name in re.findall(
-            r"^\s*(givemon|giveegg|setwildbattle)\s+SPECIES_(\w+)", path.read_text(), re.M
+            r"^\s*(givemon|giveegg|setwildbattle|seteventmon)\s+SPECIES_(\w+)", path.read_text(), re.M
         ):
             scripts[name].add((path.parent.name, action))
 

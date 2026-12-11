@@ -189,3 +189,18 @@ FourIsland_IcefallCave_Back_Movement_LoreleiWalkToPlayer::
 FourIsland_IcefallCave_Back_EventScript_Lorelei::
 	msgbox FourIsland_IcefallCave_Back_Text_ThankYouThisIsAwful, MSGBOX_NPC
 	end
+
+DMVFieldReport_REGICE::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_NATIONAL_DEX, DMVFieldReport_Locked
+	setvar VAR_0x8004, SPECIES_REGICE
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_Done
+	bufferspeciesname STR_VAR_1, SPECIES_REGICE
+	msgbox DMVFieldReport_Text_Encounter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DMVFieldReport_End
+	setwildbattle SPECIES_REGICE, 60
+	dowildbattle
+	goto DMVFieldReport_End
+	end

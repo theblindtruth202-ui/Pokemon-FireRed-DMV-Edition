@@ -4,6 +4,7 @@ NavelRock_Base_MapScripts::
 	.byte 0
 
 NavelRock_Base_OnTransition::
+	call DMVFieldReport_CheckRetryLUGIA
 	call_if_set FLAG_FOUGHT_LUGIA, NavelRock_Base_EventScript_HideLugia
 	call_if_unset FLAG_FOUGHT_LUGIA, NavelRock_Base_EventScript_TryShowLugia
 	end
@@ -76,3 +77,11 @@ NavelRock_Base_EventScript_RanFromLugia::
 	setvar VAR_0x8004, SPECIES_LUGIA
 	goto EventScript_MonFlewAway
 	end
+
+DMVFieldReport_CheckRetryLUGIA::
+	setvar VAR_0x8004, SPECIES_LUGIA
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, EventScript_Return
+	clearflag FLAG_FOUGHT_LUGIA
+	clearflag FLAG_LUGIA_FLEW_AWAY
+	return

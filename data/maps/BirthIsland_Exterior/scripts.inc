@@ -9,6 +9,7 @@ BirthIsland_Exterior_OnReturnToField::
 	end
 
 BirthIsland_Exterior_OnTransition::
+	call DMVFieldReport_CheckRetryDEOXYS
 	setworldmapflag FLAG_WORLD_MAP_BIRTH_ISLAND_EXTERIOR
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_DEOXYS_N
 	setvar VAR_DEOXYS_INTERACTION_STEP_COUNTER, 0
@@ -113,3 +114,11 @@ Movement_DeoxysApproach:
 	walk_slower_down
 	walk_slower_down
 	step_end
+
+DMVFieldReport_CheckRetryDEOXYS::
+	setvar VAR_0x8004, SPECIES_DEOXYS
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, EventScript_Return
+	clearflag FLAG_FOUGHT_DEOXYS
+	clearflag FLAG_DEOXYS_FLEW_AWAY
+	return

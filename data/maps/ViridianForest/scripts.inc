@@ -62,3 +62,18 @@ ViridianForest_EventScript_Charlie::
 	trainerbattle_single TRAINER_BUG_CATCHER_CHARLIE, ViridianForest_Text_CharlieIntro, ViridianForest_Text_CharlieDefeat
 	msgbox ViridianForest_Text_CharliePostBattle, MSGBOX_AUTOCLOSE
 	end
+
+DMVFieldReport_CELEBI::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_NATIONAL_DEX, DMVFieldReport_Locked
+	setvar VAR_0x8004, SPECIES_CELEBI
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_Done
+	bufferspeciesname STR_VAR_1, SPECIES_CELEBI
+	msgbox DMVFieldReport_Text_Encounter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DMVFieldReport_End
+	setwildbattle SPECIES_CELEBI, 55
+	dowildbattle
+	goto DMVFieldReport_End
+	end

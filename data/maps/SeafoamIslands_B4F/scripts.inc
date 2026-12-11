@@ -19,6 +19,7 @@ SeafoamIslands_B4F_EventScript_TryRemoveArticuno::
 	return
 
 SeafoamIslands_B4F_OnTransition::
+	call DMVFieldReport_CheckRetryARTICUNO
 	call_if_unset FLAG_FOUGHT_ARTICUNO, SeafoamIslands_B4F_EventScript_ShowArticuno
 	call_if_unset FLAG_STOPPED_SEAFOAM_B4F_CURRENT, SeafoamIslands_B4F_EventScript_CheckStoppedCurrent
 	call_if_set FLAG_STOPPED_SEAFOAM_B4F_CURRENT, SeafoamIslands_B4F_EventScript_SetNoCurrentLayout
@@ -194,3 +195,26 @@ SeafoamIslands_B4F_EventScript_BoulderHintSign::
 SeafoamIslands_B4F_EventScript_FastCurrentSign::
 	msgbox SeafoamIslands_B4F_Text_DangerFastCurrent, MSGBOX_SIGN
 	end
+
+DMVFieldReport_KYOGRE::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_NATIONAL_DEX, DMVFieldReport_Locked
+	setvar VAR_0x8004, SPECIES_KYOGRE
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_Done
+	bufferspeciesname STR_VAR_1, SPECIES_KYOGRE
+	msgbox DMVFieldReport_Text_Encounter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DMVFieldReport_End
+	setwildbattle SPECIES_KYOGRE, 65
+	dowildbattle
+	goto DMVFieldReport_End
+	end
+
+
+DMVFieldReport_CheckRetryARTICUNO::
+	setvar VAR_0x8004, SPECIES_ARTICUNO
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, EventScript_Return
+	clearflag FLAG_FOUGHT_ARTICUNO
+	return

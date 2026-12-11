@@ -41,3 +41,48 @@ SixIsland_RuinValley_EventScript_IgnoreDottedHoleDoor::
 	msgbox SixIsland_RuinValley_Text_LeftDoorAlone
 	releaseall
 	end
+
+DMVFieldReport_NOSEPASS::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_NATIONAL_DEX, DMVFieldReport_Locked
+	setvar VAR_0x8004, SPECIES_NOSEPASS
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_Done
+	bufferspeciesname STR_VAR_1, SPECIES_NOSEPASS
+	msgbox DMVFieldReport_Text_Encounter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DMVFieldReport_End
+	setwildbattle SPECIES_NOSEPASS, 35
+	dowildbattle
+	goto DMVFieldReport_End
+	end
+
+DMVFieldReport_MAWILE::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_NATIONAL_DEX, DMVFieldReport_Locked
+	setvar VAR_0x8004, SPECIES_MAWILE
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_Done
+	bufferspeciesname STR_VAR_1, SPECIES_MAWILE
+	msgbox DMVFieldReport_Text_Encounter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DMVFieldReport_End
+	setwildbattle SPECIES_MAWILE, 35
+	dowildbattle
+	goto DMVFieldReport_End
+	end
+
+DMVFieldReport_REGIROCK::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_NATIONAL_DEX, DMVFieldReport_Locked
+	setvar VAR_0x8004, SPECIES_REGIROCK
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_Done
+	bufferspeciesname STR_VAR_1, SPECIES_REGIROCK
+	msgbox DMVFieldReport_Text_Encounter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DMVFieldReport_End
+	setwildbattle SPECIES_REGIROCK, 60
+	dowildbattle
+	goto DMVFieldReport_End
+	end

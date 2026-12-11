@@ -2765,3 +2765,8 @@ void DMVOpenTestCodeScreen(void)
     gSpecialVar_Result = 0;
     DoNamingScreen(NAMING_SCREEN_DMV_TEST_CODE, gStringVar1, 0, 0, 0, DMVTestCodeInputCallback);
 }
+
+bool8 DMVFieldReportHasCaught(void)
+{
+    return GetSetPokedexFlag(SpeciesToNationalPokedexNum(gSpecialVar_0x8004), FLAG_GET_CAUGHT);
+}

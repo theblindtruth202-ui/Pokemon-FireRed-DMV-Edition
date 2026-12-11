@@ -310,3 +310,58 @@ DMVLab_Text_SecondFossil::
 	.string "Your first restoration gave us a lead.\p"
 	.string "We found a spare fossil of the other\n"
 	.string "kind. It is yours to restore.$"
+
+DMVFieldReport_LILEEP::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_NATIONAL_DEX, DMVFieldReport_Locked
+	goto_if_unset FLAG_REVIVED_DOME, DMVFieldReport_Locked
+	goto_if_unset FLAG_REVIVED_HELIX, DMVFieldReport_Locked
+	setvar VAR_0x8004, SPECIES_LILEEP
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_Done
+	bufferspeciesname STR_VAR_1, SPECIES_LILEEP
+	msgbox DMVFieldReport_Text_Gift, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DMVFieldReport_End
+	givemon SPECIES_LILEEP, 25
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, DMVFieldReport_ToPC
+	msgbox DMVFieldReport_Text_Joined
+	goto DMVFieldReport_End
+	end
+
+DMVFieldReport_ANORITH::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_NATIONAL_DEX, DMVFieldReport_Locked
+	goto_if_unset FLAG_REVIVED_DOME, DMVFieldReport_Locked
+	goto_if_unset FLAG_REVIVED_HELIX, DMVFieldReport_Locked
+	setvar VAR_0x8004, SPECIES_ANORITH
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_Done
+	bufferspeciesname STR_VAR_1, SPECIES_ANORITH
+	msgbox DMVFieldReport_Text_Gift, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DMVFieldReport_End
+	givemon SPECIES_ANORITH, 25
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, DMVFieldReport_ToPC
+	msgbox DMVFieldReport_Text_Joined
+	goto DMVFieldReport_End
+	end
+
+DMVFieldReport_CASTFORM::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_NATIONAL_DEX, DMVFieldReport_Locked
+	setvar VAR_0x8004, SPECIES_CASTFORM
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_Done
+	bufferspeciesname STR_VAR_1, SPECIES_CASTFORM
+	msgbox DMVFieldReport_Text_Gift, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DMVFieldReport_End
+	givemon SPECIES_CASTFORM, 25
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, DMVFieldReport_ToPC
+	msgbox DMVFieldReport_Text_Joined
+	goto DMVFieldReport_End
+	end

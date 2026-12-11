@@ -14,6 +14,7 @@ MtEmber_Summit_EventScript_TryRemoveMoltres::
 	return
 
 MtEmber_Summit_OnTransition::
+	call DMVFieldReport_CheckRetryMOLTRES
 	call_if_unset FLAG_FOUGHT_MOLTRES, MtEmber_Summit_EventScript_ShowMoltres
 	end
 
@@ -56,3 +57,26 @@ MtEmber_Summit_EventScript_RanFromMoltres::
 	setvar VAR_0x8004, SPECIES_MOLTRES
 	goto EventScript_MonFlewAway
 	end
+
+DMVFieldReport_RAYQUAZA::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_NATIONAL_DEX, DMVFieldReport_Locked
+	setvar VAR_0x8004, SPECIES_RAYQUAZA
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_Done
+	bufferspeciesname STR_VAR_1, SPECIES_RAYQUAZA
+	msgbox DMVFieldReport_Text_Encounter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DMVFieldReport_End
+	setwildbattle SPECIES_RAYQUAZA, 70
+	dowildbattle
+	goto DMVFieldReport_End
+	end
+
+
+DMVFieldReport_CheckRetryMOLTRES::
+	setvar VAR_0x8004, SPECIES_MOLTRES
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, EventScript_Return
+	clearflag FLAG_FOUGHT_MOLTRES
+	return

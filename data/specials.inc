@@ -459,4 +459,5 @@ gSpecials::
 	def_special DMVHideFace
 	def_special DMVOpenTestCodeScreen
 	def_special DMVGetUncaughtStarter
+	def_special DMVFieldReportHasCaught
 gSpecialsEnd::

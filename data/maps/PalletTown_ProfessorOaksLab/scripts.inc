@@ -1350,3 +1350,40 @@ DMVLab_Text_StarterJoined::
 DMVLab_Text_StarterResearchComplete::
 	.string "You've already raised all nine\n"
 	.string "starter species for our research.$"
+
+DMVFieldReport_Locked::
+	msgbox DMVFieldReport_Text_Locked
+	goto DMVFieldReport_End
+	end
+
+DMVFieldReport_Done::
+	msgbox DMVFieldReport_Text_Done
+	goto DMVFieldReport_End
+	end
+
+DMVFieldReport_ToPC::
+	call EventScript_TransferredToPC
+
+DMVFieldReport_End::
+	release
+	end
+
+DMVFieldReport_Text_Locked::
+	.string "Our field report is still open.\p"
+	.string "Come back after progressing in\n"
+	.string "OAK's research program.$"
+
+DMVFieldReport_Text_Done::
+	.string "Your POKEDEX already has that\n"
+	.string "species on record.$"
+
+DMVFieldReport_Text_Encounter::
+	.string "We tracked a {STR_VAR_1} here.\p"
+	.string "Are you ready to approach it?$"
+
+DMVFieldReport_Text_Gift::
+	.string "Our research team has a {STR_VAR_1}.\p"
+	.string "Would you like to raise it?$"
+
+DMVFieldReport_Text_Joined::
+	.string "{STR_VAR_1} joined your team!$"

@@ -4,6 +4,7 @@ NavelRock_Summit_MapScripts::
 	.byte 0
 
 NavelRock_Summit_OnTransition::
+	call DMVFieldReport_CheckRetryHO_OH
 	call_if_set FLAG_FOUGHT_HO_OH, NavelRock_Summit_EventScript_HideHoOh
 	call_if_unset FLAG_FOUGHT_HO_OH, NavelRock_Summit_EventScript_TryShowHoOh
 	end
@@ -115,3 +116,11 @@ Movement_HoOhAppear:
 	walk_in_place_down
 	walk_in_place_down
 	step_end
+
+DMVFieldReport_CheckRetryHO_OH::
+	setvar VAR_0x8004, SPECIES_HO_OH
+	specialvar VAR_RESULT, DMVFieldReportHasCaught
+	goto_if_eq VAR_RESULT, TRUE, EventScript_Return
+	clearflag FLAG_FOUGHT_HO_OH
+	clearflag FLAG_HO_OH_FLEW_AWAY
+	return

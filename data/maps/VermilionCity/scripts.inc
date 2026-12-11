@@ -264,3 +264,31 @@ VermilionCity_EventScript_GymSign::
 VermilionCity_EventScript_HarborSign::
 	msgbox VermilionCity_Text_VermilionHarbor, MSGBOX_SIGN
 	end
+
+DMVFieldReport_FERRY::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_NATIONAL_DEX, DMVFieldReport_Locked
+	goto_if_lt VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, DMVFieldReport_Locked
+	call DMVFieldReport_MysticTicket
+	call DMVFieldReport_AuroraTicket
+	goto DMVFieldReport_End
+	end
+
+DMVFieldReport_MysticTicket::
+	checkitem ITEM_MYSTIC_TICKET
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_EnableMystic
+	giveitem ITEM_MYSTIC_TICKET
+	goto_if_eq VAR_RESULT, FALSE, EventScript_Return
+DMVFieldReport_EnableMystic::
+	setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
+	return
+
+DMVFieldReport_AuroraTicket::
+	checkitem ITEM_AURORA_TICKET
+	goto_if_eq VAR_RESULT, TRUE, DMVFieldReport_EnableAurora
+	giveitem ITEM_AURORA_TICKET
+	goto_if_eq VAR_RESULT, FALSE, EventScript_Return
+DMVFieldReport_EnableAurora::
+	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
+	return
