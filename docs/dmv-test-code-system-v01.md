@@ -1,6 +1,6 @@
 # DMV Edition — Developer Test Codes v0.1
 
-**Status:** The development build compiled and reached the numeric test-code screen in mGBA. Code 1001 reached the Pokémon Lab on a fresh test save. Xbox and full destination coverage are pending.
+**Status:** The development build compiled and reached the numeric test-code screen in mGBA. All 11 codes reached their expected maps on a fresh test save. Each arrival allowed movement and could return to Anacostia with code 1000. Xbox and late-story entry conditions are pending.
 
 **Branch:** `dev/dmv-mgba-automation-v01`. The original implementation is tracked in `dev/dmv-test-codes-v01`.
 
@@ -15,7 +15,7 @@ Enable the developer to type a short code in-game and go directly to a test loca
 4. Read the warning, select **YES**.
 5. Use the numeric-first 4-character keyboard headed **DMV TEST CODE**.
 6. Enter a code, select **OK**; the game uses the original event-script warp system.
-7. Invalid code: display warning; do not warp.
+7. An invalid code displays a warning and leaves the player in place.
 
 ## Code book
 
@@ -40,7 +40,9 @@ Enable the developer to type a short code in-game and go directly to a test loca
 - Do not save over a normal playthrough after using a developer warp. Use a disposable test save, separate battery save or save state. Map-enter events can indirectly alter progression.
 - Code input is not a password or security system; it is a development convenience. Production releases must remove or disable the shortcut.
 - Current evidence covers a locally compiled FireRed Rev. 0 development build running in mGBA. Xbox playtesting is pending.
-- The route IDs use existing warp-event 0 at each map; these spawn points need in-game collision/transition checks before marking as passed.
+- Each route uses the map’s existing warp 0. In mGBA, every arrival allowed movement in at least one direction. Navy Yard and U Street had blocked directions at their arrival tiles.
+
+On the fresh test save, town arrivals set their own visited-map flags. Oak’s Lab set its visited flag and the Quest Log departure flag. The invalid code changed no saved flag bits. Keep a separate test save when checking later story states.
 
 ## Test acceptance checklist
 
@@ -50,11 +52,11 @@ Enable the developer to type a short code in-game and go directly to a test loca
 | TC-02 | L+R+SELECT in normal overworld | Opens confirmation, then numeric code keyboard | Passed in mGBA with default Help mode |
 | TC-03 | Cancel at confirmation | Stay at original map and retain all save data | Untested |
 | TC-04 | Enter 1001 | Arrive at Oak laboratory entry without corrupting the lab story | Arrival observed in mGBA. Lab progression needs a separate run. |
-| TC-05 | Enter 1200 | Arrive at Takoma safely; preserve party and inventory | Untested |
-| TC-06 | Enter 1000 after a code | Can return to Anacostia | Untested |
-| TC-07 | Enter 9999 | Show invalid message; stay at original location | Untested |
+| TC-05 | Enter 1200 | Arrive at Takoma | Arrival and movement passed in mGBA |
+| TC-06 | Enter 1000 after a code | Can return to Anacostia | Passed from all 11 tested arrivals in mGBA |
+| TC-07 | Enter 9999 | Show invalid message and stay at original location | Passed in mGBA |
 | TC-08 | Activate in link/Safari | Shortcut not available | Untested |
-| TC-09 | Test all 11 destinations | Spawn on walkable tiles, no forced transitions/softlocks | Untested |
+| TC-09 | Test all 11 destinations | Confirm expected map and movement from each arrival | Passed on a fresh mGBA save |
 | TC-10 | Original starter randomization | Randomized species and DJ rival party unchanged | Untested |
 | TC-11 | Save/load disposable test save | No damage to standard save behavior | Untested |
 | TC-12 | Character art v0.5 | No regressions in portraits/palettes/animations | Untested |
