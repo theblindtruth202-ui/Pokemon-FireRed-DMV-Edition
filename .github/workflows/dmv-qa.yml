@@ -1,0 +1,109 @@
+name: DMV Edition - Source Build and mGBA Smoke Test
+
+on:
+  push:
+    branches:
+      - dev/dmv-mgba-automation-v01
+    paths:
+      - '.github/workflows/dmv-qa.yml'
+      - 'tools/dmv_*'
+      - 'tools/check_dmv_v05_art.py'
+      - 'src/**'
+      - 'include/**'
+      - 'data/**'
+      - 'graphics/**'
+      - 'Makefile'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dmv-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dmv-audit-build-emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GAME_VERSION: FIRERED
+      GAME_LANGUAGE: ENGLISH
+      GAME_REVISION: "0"
+      MODERN: "1"
+      COMPARE: "0"
+    steps:
+      - name: Checkout isolated DMV development branch
+        uses: actions/checkout@v4
+
+      - name: Create report directories
+        run: mkdir -p qa-output/screens qa-output/logs build
+
+      - name: Install compiler and mGBA development library
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential gcc-arm-none-eabi binutils-arm-none-eabi \
+            libpng-dev pkg-config libmgba-dev
+          arm-none-eabi-gcc --version | head -n 1
+          cc --version | head -n 1
+
+      - name: Static artwork validation
+        run: |
+          set -o pipefail
+          python3 tools/check_dmv_v05_art.py 2>&1 | tee qa-output/logs/artwork.log
+
+      - name: Developer code and source registry checks
+        run: |
+          set -o pipefail
+          python3 tools/dmv_source_audit.py --out qa-output/source-audit.json \
+            2>&1 | tee qa-output/logs/source-audit.log
+
+      - name: Checkout original agbcc toolchain
+        uses: actions/checkout@v4
+        with:
+          repository: pret/agbcc
+          path: agbcc
+
+      - name: Install agbcc
+        run: |
+          set -o pipefail
+          (cd agbcc && ./build.sh && ./install.sh ../) \
+            2>&1 | tee qa-output/logs/agbcc.log
+
+      - name: Build isolated development GBA ROM
+        run: |
+          set -o pipefail
+          make -j2 modern 2>&1 | tee qa-output/logs/game-build.log
+          test -s pokefirered.gba
+          sha256sum pokefirered.gba | tee qa-output/logs/rom-sha256.txt
+          git rev-parse HEAD | tee qa-output/logs/source-commit.txt
+          # Never upload or commit the copyrighted ROM.
+
+      - name: Compile mGBA headless smoke harness
+        run: |
+          set -o pipefail
+          cc -std=c11 -O2 -Wall -Wextra -o build/dmv_mgba_smoke \
+            tools/dmv_mgba_smoke.c -lmgba 2>&1 \
+            | tee qa-output/logs/emulator-compile.log
+
+      - name: Run mGBA and take four screenshots
+        run: |
+          set -o pipefail
+          timeout 120s build/dmv_mgba_smoke pokefirered.gba qa-output/screens \
+            2>&1 | tee qa-output/logs/emulator-run.log
+
+      - name: Validate runtime screenshots and ROM header
+        run: |
+          set -o pipefail
+          python3 tools/dmv_source_audit.py --rom pokefirered.gba \
+            --screenshots qa-output/screens --out qa-output/rom-and-emulator-audit.json \
+            2>&1 | tee qa-output/logs/final-audit.log
+
+      - name: Upload reports and screenshots only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-qa-reports-${{ github.run_number }}
+          path: qa-output/
+          if-no-files-found: warn
+          retention-days: 14
