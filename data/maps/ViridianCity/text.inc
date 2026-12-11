@@ -115,7 +115,7 @@ ViridianCity_Text_MovesLimitedByPP::
     .string "The battle moves of POKéMON are\n"
     .string "limited by their POWER POINTS, PP.\p"
     .string "To replenish PP, rest your tired\n"
-    .string "POKéMON at a POKéMON CENTER.$"
+    .string "POKéMON at a HOSPITAL.$"
 
 ViridianCity_Text_GymSign::
     .string "VIRIDIAN CITY POKéMON GYM$"

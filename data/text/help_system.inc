@@ -155,10 +155,10 @@ Help_Text_NothingIWantToKnow::
 	.string "There's nothing that I want to know!$"
 
 Help_Text_WhatsPokemonCenter::
-	.string "What's a POKéMON CENTER?$"
+	.string "What's a HOSPITAL?$"
 
 Help_Text_WhatsPokemonMart::
-	.string "What's a POKéMON MART?$"
+	.string "What's a CORNER STORE?$"
 
 Help_Text_WantToEndGame::
 	.string "I want to end the game.$"
@@ -255,12 +255,12 @@ Help_Text_AnswerWhatHappenedToItemIGot::
 
 Help_Text_AnswerWhatAreMyAdventureBasics::
 	.string "If POKéMON are hurt in battle,\n"
-	.string "take them to a POKéMON CENTER and\l"
+	.string "take them to a HOSPITAL and\l"
 	.string "have them healed by the staff.\l"
 	.string "Get in the habit of saving your\l"
 	.string "game and recording your progress.\l"
 	.string "Stock up on healing items at\l"
-	.string "POKéMON MARTS before traveling far.$"
+	.string "CORNER STORES before traveling far.$"
 
 Help_Text_AnswerHowAreRoadsForestsDifferent::
 	.string "Forests are basically the same as\n"
@@ -272,7 +272,7 @@ Help_Text_AnswerHowAreCavesDifferent::
 	.string "Caves are dark and dangerous. Wild\n"
 	.string "POKéMON can appear anywhere in them.\l"
 	.string "If there is an emergency, rush to a\l"
-	.string "POKéMON CENTER or use items.\l"
+	.string "HOSPITAL or use items.\l"
 	.string "New towns await discovery beyond some\l"
 	.string "caves, so don't give up.$"
 
@@ -305,9 +305,9 @@ Help_Text_AnswerWhatsABattle::
 Help_Text_AnswerHowDoIPrepareForBattle::
 	.string "First, fully heal the POKéMON in your\n"
 	.string "party (the POKéMON with you) at any\l"
-	.string "POKéMON CENTER.\l"
+	.string "HOSPITAL.\l"
 	.string "You should also buy healing items for\l"
-	.string "emergencies at a POKéMON MART.$"
+	.string "emergencies at a CORNER STORE.$"
 
 Help_Text_AnswerWhatIsAMonsVitality::
 	.string "A POKéMON's vitality is expressed in HP.\n"
@@ -315,13 +315,13 @@ Help_Text_AnswerWhatIsAMonsVitality::
 	.string "subtracted. If its HP drops to zero,\l"
 	.string "the POKéMON faints.\l"
 	.string "Heal hurt or fainted POKéMON at a\l"
-	.string "POKéMON CENTER or by using items.$"
+	.string "HOSPITAL or by using items.$"
 
 Help_Text_AnswerMyMonsAreHurt::
-	.string "A POKéMON CENTER is like an inn for\n"
-	.string "POKéMON. It will fully heal POKéMON of\l"
-	.string "any status problems and fully restore\l"
-	.string "their HP using a special machine.\l"
+	.string "Visit a hospital or clinic to heal\n"
+	.string "your POKéMON. The nurse clears\l"
+	.string "status problems and fully restores\l"
+	.string "their HP.\l"
 	.string "This service is free, so get in the\l"
 	.string "habit of healing your POKéMON often.$"
 
@@ -331,16 +331,16 @@ Help_Text_AnswerWhatIsStatusProblem::
 	.string "foe's attack. These include burns,\l"
 	.string "paralysis, poisoning, sleep, and\l"
 	.string "freezing. These can be healed by\l"
-	.string "visiting a POKéMON CENTER or using\l"
+	.string "visiting a HOSPITAL or using\l"
 	.string "the appropriate item.$"
 
 Help_Text_AnswerWhatHappensIfAllMyMonsFaint::
 	.string "If all the POKéMON in your party\n"
 	.string "(all the POKéMON with you) faint, you\l"
 	.string "lose some MONEY, and you are\l"
-	.string "returned home or to a POKéMON\l"
-	.string "CENTER. To reduce that chance, visit\l"
-	.string "POKéMON CENTERS often. Also, get\l"
+	.string "returned home or to a hospital.\l"
+	.string "To reduce that chance, visit\l"
+	.string "HOSPITALS often. Also, get\l"
 	.string "in the habit of saving often.$"
 
 Help_Text_AnswerCantCatchMons::
@@ -353,20 +353,14 @@ Help_Text_AnswerCantCatchMons::
 	.string "the quarry is close to being caught!$"
 
 Help_Text_AnswerRanOutOfPotions::
-	.string "There are shops, known as POKéMON\n"
-	.string "MARTS, that sell items.\l"
-	.string "You will not find POKéMON MARTS on\l"
-	.string "roads, in forests, or in caves.\l"
-	.string "Stock up on needed items while you are\l"
-	.string "visiting a town with a POKéMON MART.$"
+	.string "Stock up on POTIONS and other healing\n"
+	.string "items at a corner store or market.\l"
+	.string "Check what the clerk has in stock.$"
 
 Help_Text_AnswerCanIBuyPokeBalls::
-	.string "You may buy POKé BALLS at any\n"
-	.string "POKéMON MART in any town.\l"
-	.string "You will not find POKéMON MARTS on\l"
-	.string "roads, in forests, or in caves.\l"
-	.string "Stock up on POKé BALLS while you are\l"
-	.string "visiting a town with a POKéMON MART.$"
+	.string "Check corner stores and markets for\n"
+	.string "POKé BALLS before heading out.\l"
+	.string "The selection varies by store.$"
 
 Help_Text_AnswerWhatsATrainer::
 	.string "A TRAINER is a person who raises\n"
@@ -449,7 +443,7 @@ Help_Text_AnswerWhatDoIDoInCave::
 	.string "Unlike roads and forests, wild POKéMON\n"
 	.string "can appear anywhere in caves.\l"
 	.string "If your POKéMON are hurt in a cave,\l"
-	.string "rush to a POKéMON CENTER or use items\l"
+	.string "rush to a HOSPITAL or use items\l"
 	.string "to heal them right away. It is very\l"
 	.string "dangerous to force your luck in caves.$"
 
@@ -458,20 +452,19 @@ Help_Text_AnswerNothingIWantToKnow::
 	.string "Believe in yourself and find your way!$"
 
 Help_Text_AnswerWhatsPokemonCenter::
-	.string "A POKéMON CENTER is identified by its\n"
-	.string "red roof and a “P.C” sign. Every\l"
-	.string "POKéMON CENTER offers such services as\l"
-	.string "fully healing POKéMON and free PC use,\l"
-	.string "making it essential for your travels.\l"
-	.string "On the upper floor are facilities for\l"
-	.string "linking with friends and others.$"
+	.string "Read building signs to find a\n"
+	.string "hospital or clinic.\l"
+	.string "The nurse heals your POKéMON for free.\l"
+	.string "You can also use the PC for free.\l"
+	.string "Where there is an upstairs, you can\l"
+	.string "link up with friends there.$"
 
 Help_Text_AnswerWhatsPokemonMart::
-	.string "A POKéMON MART is identified by its\n"
-	.string "blue roof and a “MART” sign.\l"
-	.string "Items can be bought and sold at any\l"
-	.string "POKéMON MART. Some MARTS carry items\l"
-	.string "that are available only in their towns.$"
+	.string "Read storefront signs to find local\n"
+	.string "corner stores and markets.\l"
+	.string "You can buy and sell items there.\l"
+	.string "Stock varies by location.\l"
+	.string "Some stores carry exclusive items.$"
 
 Help_Text_AnswerWantToEndGame::
 	.string "You can safely end your game by\n"
@@ -835,7 +828,7 @@ Help_Text_HowToEnterName::
 	.string "{CIRCLE_4} Press the A Button on “OK.”$"
 
 Help_Text_HowToUsePC::
-	.string "{CIRCLE_1} Go to any POKéMON CENTER, go up\n"
+	.string "{CIRCLE_1} Go to any HOSPITAL, go up\n"
 	.string "   to the PC, then press the A Button.$"
 
 Help_Text_HowToUseBillsPC::
@@ -1196,7 +1189,7 @@ Help_Text_DefineHP::
 	.string "So, the key in battle is to try to\l"
 	.string "reduce the foe's HP to zero.\l"
 	.string "If your POKéMON are hurt, restore their\l"
-	.string "HP at a POKéMON CENTER or use items.$"
+	.string "HP at a HOSPITAL or use items.$"
 
 Help_Text_DefineEXP::
 	.string "EXP. Points stands for “Experience\n"
@@ -1298,7 +1291,7 @@ Help_Text_DefineMoney::
 	.string "Whenever you win a battle against a\n"
 	.string "TRAINER, you are given prize money.\l"
 	.string "Save up your prize money so you can\l"
-	.string "enjoy shopping at POKéMON MARTS!$"
+	.string "enjoy shopping at CORNER STORES!$"
 
 Help_Text_DefineMoveType::
 	.string "Moves are also classified by types.\n"
@@ -1329,7 +1322,7 @@ Help_Text_DefinePP::
 	.string "It indicates the number of times a\l"
 	.string "certain move can be used in battle.\l"
 	.string "Like HP, PP can be restored by visiting\l"
-	.string "a POKéMON CENTER or using certain\l"
+	.string "a HOSPITAL or using certain\l"
 	.string "items.$"
 
 Help_Text_DefinePower::
@@ -1497,7 +1490,7 @@ Help_Text_DefineMoney2::
 	.string "Whenever you win a battle against a\n"
 	.string "TRAINER, you are given prize money.\l"
 	.string "Save up your prize money so you can\l"
-	.string "enjoy shopping at POKéMON MARTS!$"
+	.string "enjoy shopping at CORNER STORES!$"
 
 Help_Text_DefineBadges2::
 	.string "This indicates the number of POKéMON\n"

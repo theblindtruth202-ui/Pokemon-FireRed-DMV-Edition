@@ -22,7 +22,7 @@ CeladonCity_Condominiums_1F_Text_DaisyComesToBuyTea::
     .string "chance, from PALLET TOWN?\p"
     .string "A girl from PALLET TOWN, DAISY,\n"
     .string "she enjoys TEA every day.\p"
-    .string "She visits the CELADON DEPT. STORE\n"
+    .string "She visits Each Peach Market\n"
     .string "to buy some TEA.$"
 
 CeladonCity_Condominiums_1F_Text_Clefairy::

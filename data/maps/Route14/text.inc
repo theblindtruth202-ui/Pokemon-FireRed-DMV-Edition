@@ -22,7 +22,7 @@ Route14_Text_MitchPostBattle::
 
 Route14_Text_BeckIntro::
     .string "They have TMs on sale at the\n"
-    .string "CELADON DEPT. STORE.\p"
+    .string "EACH PEACH MARKET.\p"
     .string "TMs aren't really rare, but not\n"
     .string "many people have HMs.$"
 

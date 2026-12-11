@@ -32,11 +32,11 @@ Text_Snacks::
 
 Text_PokemartSign::
 	.string "All your item needs fulfilled!\n"
-	.string "POKéMON MART$"
+	.string "CORNER STORE$"
 
 Text_PokecenterSign::
 	.string "Heal Your POKéMON!\n"
-	.string "POKéMON CENTER$"
+	.string "HOSPITAL$"
 
 Text_Indigo_UltimateGoal::
 	.string "INDIGO PLATEAU\p"

@@ -40,8 +40,8 @@ CeladonCity_Text_ExplainXAccuracyDireHit::
     .string "techniques.\p"
     .string "DIRE HIT jacks up the likelihood\n"
     .string "of critical hits.\p"
-    .string "Get your items at the CELADON\n"
-    .string "DEPT. STORE!$"
+    .string "Get your items at\n"
+    .string "EACH PEACH MARKET!$"
 
 CeladonCity_Text_CitySign::
     .string "CELADON CITY\n"
@@ -57,7 +57,7 @@ CeladonCity_Text_MansionSign::
 
 CeladonCity_Text_DeptStoreSign::
     .string "Find what you need at the\n"
-    .string "CELADON DEPT. STORE!$"
+    .string "EACH PEACH MARKET!$"
 
 CeladonCity_Text_GuardSpecProtectsFromStatus::
     .string "TRAINER TIPS\p"
@@ -65,7 +65,7 @@ CeladonCity_Text_GuardSpecProtectsFromStatus::
     .string "from status-reduction moves during\l"
     .string "battle.\p"
     .string "Get your items at the\n"
-    .string "CELADON DEPT. STORE!$"
+    .string "EACH PEACH MARKET!$"
 
 CeladonCity_Text_PrizeExchangeSign::
     .string "COINS exchanged for prizes!\n"

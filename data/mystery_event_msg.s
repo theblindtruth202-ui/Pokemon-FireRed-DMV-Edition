@@ -100,7 +100,7 @@ SurfPichu_Slot5:
 sText_MysteryGiftEgg:
 	.string "Thank you for using the MYSTERY\n"
 	.string "GIFT System.\p"
-	.string "From the POKéMON CENTER we\n"
+	.string "From the HOSPITAL we\n"
 	.string "have a gift - a POKéMON EGG!\p"
 	.string "Please raise it with love and\n"
 	.string "kindness.$"
@@ -136,7 +136,7 @@ sText_MysteryGiftVisitingTrainer:
 	.string "GIFT System.\p"
 	.string "By holding this WONDER CARD, you\n"
 	.string "may take part in a survey at a\l"
-	.string "POKéMON MART.\p"
+	.string "CORNER STORE.\p"
 	.string "Use these surveys to invite\n"
 	.string "TRAINERS to the SEVII ISLANDS.\p"
 	.string "…Let me give you a secret\n"

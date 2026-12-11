@@ -1,6 +1,6 @@
 ThreeIsland_Mart_Text_TrueThatCeldadonDeptStoreBigger::
     .string "Is it true?\p"
-    .string "CELADON DEPT. STORE is several\n"
+    .string "EACH PEACH MARKET is several\n"
     .string "times bigger than this shop?$"
 
 ThreeIsland_Mart_Text_PeopleHealWithBerriesFromForest::
@@ -12,6 +12,6 @@ ThreeIsland_Mart_Text_PeopleHealWithBerriesFromForest::
 
 ThreeIsland_Mart_Text_BikersWereAboutToTrashMart::
     .string "Those BIKERS were about to trash\n"
-    .string "this POKéMON MART.\p"
+    .string "Grove Corner Market.\p"
     .string "Am I glad they decided to leave!$"
 
