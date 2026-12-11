@@ -121,6 +121,20 @@ def audit_source():
           valid,
           "maps from data/maps/*/map.json; does not test collision/side effects")
 
+    lab = read("data/maps/PalletTown_ProfessorOaksLab/scripts.inc")
+    lab_scripts = dict(re.findall(
+        r"(?ms)^PalletTown_ProfessorOaksLab_EventScript_(\w+)::\n(.*?)(?=^\w+::|\Z)",
+        lab,
+    ))
+    last_ball_guard = "goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3,"
+    rival_write = "copyvar VAR_DMV_RIVAL_SPECIES, RIVAL_STARTER_SPECIES"
+    ball_scripts = [lab_scripts.get(f"{name}Ball", "") for name in ("Bulbasaur", "Squirtle", "Charmander")]
+    check("Inspecting the last lab ball preserves DJ's chosen starter",
+          all(0 <= script.find(last_ball_guard) < script.find("setvar PLAYER_STARTER_NUM")
+              and rival_write not in script for script in ball_scripts)
+          and rival_write in lab_scripts.get("ChoseStarter", "")
+          and lab.count(rival_write) == 1,
+          "Only the confirmed choice persists DJ's starter")
     if "picks[0] = sDMVEvolutionLines[Random() % 3][0]" in choices:
         WARNINGS.append(
             "KNOWN DESIGN CONFLICT: current starter code selects one each of "

@@ -1081,12 +1081,11 @@ PalletTown_ProfessorOaksLab_Movement_RivalExit::
 PalletTown_ProfessorOaksLab_EventScript_BulbasaurBall::
 	lock
 	faceplayer
+	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
 	setvar PLAYER_STARTER_NUM, 0
 	copyvar PLAYER_STARTER_SPECIES, VAR_DMV_STARTER_0
 	copyvar RIVAL_STARTER_SPECIES, VAR_DMV_STARTER_2
-	copyvar VAR_DMV_RIVAL_SPECIES, RIVAL_STARTER_SPECIES
 	setvar RIVAL_STARTER_ID, LOCALID_CHARMANDER_BALL
-	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice
 	msgbox PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls
 	release
@@ -1127,6 +1126,7 @@ PalletTown_ProfessorOaksLab_EventScript_DeclinedStarter::
 	end
 
 PalletTown_ProfessorOaksLab_EventScript_ChoseStarter::
+	copyvar VAR_DMV_RIVAL_SPECIES, RIVAL_STARTER_SPECIES
 	hidemonpic
 	removeobject VAR_LAST_TALKED
 	msgbox PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic
@@ -1226,12 +1226,11 @@ PalletTown_ProfessorOaksLab_Movement_RivalWalksToBulbasaur::
 PalletTown_ProfessorOaksLab_EventScript_SquirtleBall::
 	lock
 	faceplayer
+	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
 	setvar PLAYER_STARTER_NUM, 1
 	copyvar PLAYER_STARTER_SPECIES, VAR_DMV_STARTER_1
 	copyvar RIVAL_STARTER_SPECIES, VAR_DMV_STARTER_0
-	copyvar VAR_DMV_RIVAL_SPECIES, RIVAL_STARTER_SPECIES
 	setvar RIVAL_STARTER_ID, LOCALID_BULBASAUR_BALL
-	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice
 	msgbox PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls
 	release
@@ -1240,12 +1239,11 @@ PalletTown_ProfessorOaksLab_EventScript_SquirtleBall::
 PalletTown_ProfessorOaksLab_EventScript_CharmanderBall::
 	lock
 	faceplayer
+	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
 	setvar PLAYER_STARTER_NUM, 2
 	copyvar PLAYER_STARTER_SPECIES, VAR_DMV_STARTER_2
 	copyvar RIVAL_STARTER_SPECIES, VAR_DMV_STARTER_1
-	copyvar VAR_DMV_RIVAL_SPECIES, RIVAL_STARTER_SPECIES
 	setvar RIVAL_STARTER_ID, LOCALID_SQUIRTLE_BALL
-	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice
 	msgbox PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls
 	release
