@@ -2,8 +2,8 @@ CinnabarIsland_Text_DoorIsLocked::
     .string "The door is locked…$"
 
 CinnabarIsland_Text_BlaineLivedHereSinceBeforeLab::
-    .string "CINNABAR GYM's BLAINE is quite the\n"
-    .string "odd fellow.\p"
+    .string "ATLAS leads the harbor GYM. He's\n"
+    .string "a longtime local coach.\p"
     .string "He's lived on the island since way\n"
     .string "before the LAB was built.$"
 
@@ -22,8 +22,8 @@ CinnabarIsland_Text_PokemonLab::
 
 CinnabarIsland_Text_GymSign::
     .string "WORLD WAR II MEMORIAL GYM\n"
-    .string "LEADER: BLAINE\l"
-    .string "The Hotheaded Quiz Master!$"
+    .string "LEADER: ATLAS\l"
+    .string "FIGHTING SPECIALTY$"
 
 CinnabarIsland_Text_HeyIfItIsntPlayer::
     .string "Huh?\n"

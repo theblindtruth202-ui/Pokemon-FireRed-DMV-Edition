@@ -47,8 +47,8 @@ VermilionCity_Text_PokemonFanClubSign::
 
 VermilionCity_Text_GymSign::
     .string "U.S. NAVY MEMORIAL GYM\n"
-    .string "LEADER: LT. SURGE\l"
-    .string "The Lightning American!$"
+    .string "LEADER: RIVET\l"
+    .string "STEEL SPECIALTY$"
 
 VermilionCity_Text_VermilionHarbor::
     .string "VERMILION HARBOR$"

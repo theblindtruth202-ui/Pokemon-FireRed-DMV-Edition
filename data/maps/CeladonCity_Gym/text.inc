@@ -1,18 +1,7 @@
 CeladonCity_Gym_Text_ErikaIntro::
-    .string "Hello…\n"
-    .string "Lovely weather, isn't it?\l"
-    .string "It's so pleasant…\p"
-    .string "…Oh, dear…\n"
-    .string "I must have dozed off. Welcome.\p"
-    .string "My name is ERIKA.\n"
-    .string "I am the LEADER of CELADON GYM.\p"
-    .string "I am a student of the art of\n"
-    .string "flower arranging.\p"
-    .string "My POKéMON are solely of the\n"
-    .string "GRASS type.\p"
-    .string "…Oh, I'm sorry, I had no idea that\n"
-    .string "you wished to challenge me.\p"
-    .string "Very well, but I shall not lose.{PLAY_BGM MUS_ENCOUNTER_GYM_LEADER}$"
+    .string "I'm VESPER. I work the late show.\n"
+    .string "DARK POKéMON don't follow your script.\l"
+    .string "Let's see how you handle a surprise.$"
 
 CeladonCity_Gym_Text_ErikaDefeat::
     .string "Oh!\n"
@@ -36,7 +25,7 @@ CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis::
 
 CeladonCity_Gym_Text_ReceivedTM19FromErika::
     .string "{PLAYER} received TM19\n"
-    .string "from ERIKA.$"
+    .string "from VESPER.$"
 
 CeladonCity_Gym_Text_ExplainTM19::
     .string "TM19 contains GIGA DRAIN.\p"
@@ -49,72 +38,68 @@ CeladonCity_Gym_Text_ShouldMakeRoomForThis::
     .string "You should make room for this.$"
 
 CeladonCity_Gym_Text_KayIntro::
-    .string "I should tell you about this GYM.\p"
-    .string "Only real ladies are allowed in\n"
-    .string "here!$"
+    .string "POOCHYENA gets the first move.\n"
+    .string "Let's see what you bring!$"
 
 CeladonCity_Gym_Text_KayDefeat::
     .string "You're too rough!$"
 
 CeladonCity_Gym_Text_KayPostBattle::
     .string "Bleaah!\n"
-    .string "I hope ERIKA wipes you out!$"
+    .string "I hope VESPER wipes you out!$"
 
 CeladonCity_Gym_Text_BridgetIntro::
-    .string "Oh, welcome.\n"
-    .string "I was getting bored.$"
+    .string "HOUNDOUR gets the first move.\n"
+    .string "Let's see what you bring!$"
 
 CeladonCity_Gym_Text_BridgetDefeat::
     .string "My makeup!$"
 
 CeladonCity_Gym_Text_BridgetPostBattle::
-    .string "GRASS-type POKéMON are tough\n"
+    .string "DARK-type POKéMON are tough\n"
     .string "against the WATER type.\p"
     .string "They also have an edge on ROCK-\n"
     .string "and GROUND-type POKéMON.$"
 
 CeladonCity_Gym_Text_TinaIntro::
-    .string "…Weren't you peeking in here\n"
-    .string "earlier?$"
+    .string "I train DARK POKéMON here.\n"
+    .string "SNEASEL, you're up!$"
 
 CeladonCity_Gym_Text_TinaDefeat::
     .string "You're an eye-opener!$"
 
 CeladonCity_Gym_Text_TinaPostBattle::
-    .string "Oh, you were looking at ERIKA…\n"
+    .string "Oh, you were looking at VESPER…\n"
     .string "You weren't looking at me…$"
 
 CeladonCity_Gym_Text_TamiaIntro::
-    .string "Look, look!\n"
-    .string "See my POKéMON!\p"
-    .string "I like the GRASS type.\n"
-    .string "I like how they're easy to raise.$"
+    .string "I have a DARK team ready.\n"
+    .string "Lead the way, CARVANHA!$"
 
 CeladonCity_Gym_Text_TamiaDefeat::
     .string "No!$"
 
 CeladonCity_Gym_Text_TamiaPostBattle::
-    .string "We only use GRASS-type POKéMON at\n"
+    .string "We only use DARK-type POKéMON at\n"
     .string "our GYM.\p"
     .string "Why? We also use them for making\n"
     .string "flower arrangements!$"
 
 CeladonCity_Gym_Text_LisaIntro::
-    .string "Oh, hey!\p"
-    .string "We don't like BUG- or FIRE-type\n"
-    .string "POKéMON in here!$"
+    .string "I have a DARK team ready.\n"
+    .string "Lead the way, MURKROW!$"
 
 CeladonCity_Gym_Text_LisaDefeat::
     .string "Oh!\n"
     .string "You!$"
 
 CeladonCity_Gym_Text_LisaPostBattle::
-    .string "Our LEADER ERIKA might be quiet,\n"
+    .string "Our LEADER VESPER might be quiet,\n"
     .string "but she's famous around here.$"
 
 CeladonCity_Gym_Text_LoriIntro::
-    .string "Pleased to meet you.\n"
-    .string "My hobby is POKéMON training.$"
+    .string "I train DARK POKéMON here.\n"
+    .string "NUZLEAF, you're up!$"
 
 CeladonCity_Gym_Text_LoriDefeat::
     .string "Oh!\n"
@@ -126,9 +111,8 @@ CeladonCity_Gym_Text_LoriPostBattle::
     .string "especially if I have to battle.$"
 
 CeladonCity_Gym_Text_MaryIntro::
-    .string "Welcome to CELADON GYM!\p"
-    .string "You'd better not underestimate\n"
-    .string "the nice ladies here.$"
+    .string "MIGHTYENA gets the first move.\n"
+    .string "Let's see what you bring!$"
 
 CeladonCity_Gym_Text_MaryDefeat::
     .string "Oh!\n"
@@ -140,13 +124,13 @@ CeladonCity_Gym_Text_MaryPostBattle::
 
 CeladonCity_Gym_Text_GymStatue::
     .string "CELADON POKéMON GYM\n"
-    .string "LEADER: ERIKA\p"
+    .string "LEADER: VESPER\p"
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}$"
 
 CeladonCity_Gym_Text_GymStatuePlayerWon::
     .string "CELADON POKéMON GYM\n"
-    .string "LEADER: ERIKA\p"
+    .string "LEADER: VESPER\p"
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}, {PLAYER}$"
 

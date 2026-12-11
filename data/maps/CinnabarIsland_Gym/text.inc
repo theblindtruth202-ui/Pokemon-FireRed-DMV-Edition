@@ -1,12 +1,7 @@
 CinnabarIsland_Gym_Text_BlaineIntro::
-    .string "Hah!\p"
-    .string "I am BLAINE, the red-hot LEADER\n"
-    .string "of CINNABAR GYM!\p"
-    .string "My fiery POKéMON are all rough\n"
-    .string "and ready with intense heat!\p"
-    .string "They incinerate all challengers!\p"
-    .string "Hah!\n"
-    .string "You better have BURN HEAL!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
+    .string "ATLAS. I coach at the harbor gym.\n"
+    .string "My FIGHTING team relies on timing.\l"
+    .string "Show me you've got yours down.$"
 
 CinnabarIsland_Gym_Text_BlaineDefeat::
     .string "I have burned down to nothing!\n"
@@ -26,11 +21,11 @@ CinnabarIsland_Gym_Text_ExplainVolcanoBadge::
 
 CinnabarIsland_Gym_Text_ReceivedTM38FromBlaine::
     .string "{PLAYER} received TM38\n"
-    .string "from BLAINE.$"
+    .string "from ATLAS.$"
 
 CinnabarIsland_Gym_Text_BlainePostBattle::
     .string "TM38 contains FIRE BLAST.\n"
-    .string "Teach it to FIRE-type POKéMON.\p"
+    .string "Teach it to FIGHTING-type POKéMON.\p"
     .string "VULPIX or CHARMELEON would be\n"
     .string "ideal for that move.$"
 
@@ -38,8 +33,8 @@ CinnabarIsland_Gym_Text_MakeSpaceForThis::
     .string "Make space for this, child!$"
 
 CinnabarIsland_Gym_Text_ErikIntro::
-    .string "Do you know how hot POKéMON fire\n"
-    .string "breath can get?$"
+    .string "MAKUHITA gets the first move.\n"
+    .string "Let's see what you bring!$"
 
 CinnabarIsland_Gym_Text_ErikDefeat::
     .string "Yow!\n"
@@ -52,8 +47,8 @@ CinnabarIsland_Gym_Text_ErikPostBattle::
     .string "Blah, blah, blah, blah…$"
 
 CinnabarIsland_Gym_Text_QuinnIntro::
-    .string "I was a thief, but I went straight\n"
-    .string "as a TRAINER.$"
+    .string "I have a FIGHTING team ready.\n"
+    .string "Lead the way, HITMONCHAN!$"
 
 CinnabarIsland_Gym_Text_QuinnDefeat::
     .string "I surrender!$"
@@ -63,8 +58,8 @@ CinnabarIsland_Gym_Text_QuinnPostBattle::
     .string "steal other people's POKéMON.$"
 
 CinnabarIsland_Gym_Text_AveryIntro::
-    .string "I've studied POKéMON thoroughly.\n"
-    .string "You can't win!$"
+    .string "I have a FIGHTING team ready.\n"
+    .string "Lead the way, MEDITITE!$"
 
 CinnabarIsland_Gym_Text_AveryDefeat::
     .string "Waah!\n"
@@ -75,8 +70,8 @@ CinnabarIsland_Gym_Text_AveryPostBattle::
     .string "for you to understand.$"
 
 CinnabarIsland_Gym_Text_RamonIntro::
-    .string "I like using FIRE-type POKéMON.\n"
-    .string "I just do.$"
+    .string "I train FIGHTING POKéMON here.\n"
+    .string "PRIMEAPE, you're up!$"
 
 CinnabarIsland_Gym_Text_RamonDefeat::
     .string "Too hot to handle!$"
@@ -86,23 +81,23 @@ CinnabarIsland_Gym_Text_RamonPostBattle::
     .string "I'd use that!$"
 
 CinnabarIsland_Gym_Text_DerekIntro::
-    .string "I know why BLAINE became a\n"
-    .string "TRAINER.$"
+    .string "I train FIGHTING POKéMON here.\n"
+    .string "BRELOOM, you're up!$"
 
 CinnabarIsland_Gym_Text_DerekDefeat::
     .string "Ow!$"
 
 CinnabarIsland_Gym_Text_DerekPostBattle::
-    .string "Our LEADER, BLAINE, became lost\n"
+    .string "Our LEADER, ATLAS, became lost\n"
     .string "in the mountains but good.\p"
     .string "Night fell when a fiery bird\n"
     .string "POKéMON appeared.\p"
-    .string "Its light allowed BLAINE to find\n"
+    .string "Its light allowed ATLAS to find\n"
     .string "his way down safely.$"
 
 CinnabarIsland_Gym_Text_DustyIntro::
-    .string "I've been to many GYMS, but this\n"
-    .string "one best suits my style.$"
+    .string "HARIYAMA gets the first move.\n"
+    .string "Let's see what you bring!$"
 
 CinnabarIsland_Gym_Text_DustyDefeat::
     .string "Yowza!\n"
@@ -110,10 +105,11 @@ CinnabarIsland_Gym_Text_DustyDefeat::
 
 CinnabarIsland_Gym_Text_DustyPostBattle::
     .string "PONYTA, NINETALES…\n"
-    .string "Those are popular FIRE POKéMON.$"
+    .string "Those are popular FIGHTING POKéMON.$"
 
 CinnabarIsland_Gym_Text_ZacIntro::
-    .string "Fire is weak against H2O.$"
+    .string "HITMONLEE gets the first move.\n"
+    .string "Let's see what you bring!$"
 
 CinnabarIsland_Gym_Text_ZacDefeat::
     .string "Oh!\n"
@@ -125,13 +121,9 @@ CinnabarIsland_Gym_Text_ZacPostBattle::
     .string "type beats ICE-type POKéMON.$"
 
 CinnabarIsland_Gym_Text_GymGuyAdvice::
-    .string "Yo!\n"
-    .string "Champ in the making!\p"
-    .string "The hotheaded BLAINE is a FIRE\n"
-    .string "POKéMON pro.\p"
-    .string "Douse his spirits with water!\p"
-    .string "You'd better take some\n"
-    .string "BURN HEALS, too.$"
+    .string "ATLAS trains FIGHTING POKéMON.\n"
+    .string "FLYING and PSYCHIC moves can help.\l"
+    .string "Watch for different partner types.$"
 
 CinnabarIsland_Gym_Text_GymGuyPostVictory::
     .string "{PLAYER}!\n"
@@ -139,13 +131,13 @@ CinnabarIsland_Gym_Text_GymGuyPostVictory::
 
 CinnabarIsland_Gym_Text_GymStatue::
     .string "CINNABAR POKéMON GYM\n"
-    .string "LEADER: BLAINE\p"
+    .string "LEADER: ATLAS\p"
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}$"
 
 CinnabarIsland_Gym_Text_GymStatuePlayerWon::
     .string "CINNABAR POKéMON GYM\n"
-    .string "LEADER: BLAINE\p"
+    .string "LEADER: ATLAS\p"
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}, {PLAYER}$"
 

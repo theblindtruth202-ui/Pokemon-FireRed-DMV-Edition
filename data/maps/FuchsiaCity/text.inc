@@ -42,8 +42,8 @@ FuchsiaCity_Text_SafariZoneOfficeSign::
 
 FuchsiaCity_Text_GymSign::
     .string "MLK MEMORIAL GYM\n"
-    .string "LEADER: KOGA\l"
-    .string "The Poisonous Ninja Master$"
+    .string "LEADER: CICADA\l"
+    .string "BUG SPECIALTY$"
 
 FuchsiaCity_Text_ChanseySign::
     .string "Name: CHANSEY\n"

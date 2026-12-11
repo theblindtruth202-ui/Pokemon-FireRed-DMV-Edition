@@ -1,11 +1,7 @@
 SaffronCity_Gym_Text_SabrinaIntro::
-    .string "I had a vision of your arrival.\p"
-    .string "I have had psychic powers since\n"
-    .string "I was a child.\p"
-    .string "It started when a spoon I\n"
-    .string "carelessly tossed, bent.\p"
-    .string "I dislike battling, but if you wish,\n"
-    .string "I will show you my powers!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
+    .string "I'm AURORA. I study winter weather.\n"
+    .string "ICE POKéMON reward a steady hand.\l"
+    .string "Find an opening before the storm.$"
 
 SaffronCity_Gym_Text_SabrinaDefeat::
     .string "This loss shocks me!\n"
@@ -16,10 +12,8 @@ SaffronCity_Gym_Text_SabrinaDefeat::
     .string "MARSHBADGE.$"
 
 SaffronCity_Gym_Text_SabrinaPostBattle::
-    .string "Psychic power isn't something that\n"
-    .string "only a few people have.\p"
-    .string "Everyone has psychic power.\n"
-    .string "People just don't realize it.$"
+    .string "You kept your footing under pressure.\n"
+    .string "That's what I wanted to see.$"
 
 SaffronCity_Gym_Text_ExplainMarshBadgeTakeThis::
     .string "The MARSHBADGE makes POKéMON up\n"
@@ -32,7 +26,7 @@ SaffronCity_Gym_Text_ExplainMarshBadgeTakeThis::
 
 SaffronCity_Gym_Text_ReceivedTM04FromSabrina::
     .string "{PLAYER} received TM04 from\n"
-    .string "SABRINA.$"
+    .string "AURORA.$"
 
 SaffronCity_Gym_Text_ExplainTM04::
     .string "TM04 is CALM MIND.\p"
@@ -43,8 +37,8 @@ SaffronCity_Gym_Text_BagFullOfOtherItems::
     .string "Your BAG is full of other items.$"
 
 SaffronCity_Gym_Text_AmandaIntro::
-    .string "SABRINA is far younger than I,\n"
-    .string "but she has earned my respect.$"
+    .string "I have a ICE team ready.\n"
+    .string "Lead the way, SNEASEL!$"
 
 SaffronCity_Gym_Text_AmandaDefeat::
     .string "Not good enough!$"
@@ -52,23 +46,23 @@ SaffronCity_Gym_Text_AmandaDefeat::
 SaffronCity_Gym_Text_AmandaPostBattle::
     .string "In a battle of equals, the one\n"
     .string "with the stronger will wins.\p"
-    .string "If you wish to beat SABRINA, focus\n"
+    .string "If you wish to beat AURORA, focus\n"
     .string "and will yourself to victory.$"
 
 SaffronCity_Gym_Text_JohanIntro::
-    .string "Does our unseen power scare you?$"
+    .string "SNORUNT gets the first move.\n"
+    .string "Let's see what you bring!$"
 
 SaffronCity_Gym_Text_JohanDefeat::
     .string "I never foresaw this!$"
 
 SaffronCity_Gym_Text_JohanPostBattle::
-    .string "PSYCHIC POKéMON fear only ghosts\n"
+    .string "ICE POKéMON fear only ghosts\n"
     .string "and bugs!$"
 
 SaffronCity_Gym_Text_StacyIntro::
-    .string "POKéMON take on the appearance of\n"
-    .string "their TRAINERS.\p"
-    .string "Your POKéMON must be tough, then!$"
+    .string "I train ICE POKéMON here.\n"
+    .string "SEALEO, you're up!$"
 
 SaffronCity_Gym_Text_StacyDefeat::
     .string "I knew it!$"
@@ -79,20 +73,19 @@ SaffronCity_Gym_Text_StacyPostBattle::
     .string "to my POKéMON…$"
 
 SaffronCity_Gym_Text_TyronIntro::
-    .string "You understand, don't you?\p"
-    .string "That power alone isn't enough to\n"
-    .string "win in the world of POKéMON?$"
+    .string "I have a ICE team ready.\n"
+    .string "Lead the way, SPHEAL!$"
 
 SaffronCity_Gym_Text_TyronDefeat::
     .string "I don't believe this!$"
 
 SaffronCity_Gym_Text_TyronPostBattle::
-    .string "SABRINA just wiped out the KARATE\n"
+    .string "AURORA just wiped out the KARATE\n"
     .string "MASTER next door.$"
 
 SaffronCity_Gym_Text_TashaIntro::
-    .string "You and I, our POKéMON shall\n"
-    .string "battle!$"
+    .string "PILOSWINE gets the first move.\n"
+    .string "Let's see what you bring!$"
 
 SaffronCity_Gym_Text_TashaDefeat::
     .string "I lost after all!$"
@@ -102,9 +95,8 @@ SaffronCity_Gym_Text_TashaPostBattle::
     .string "place.$"
 
 SaffronCity_Gym_Text_CameronIntro::
-    .string "SABRINA is young, but she's also\n"
-    .string "our highly skilled LEADER.\p"
-    .string "You won't reach her easily!$"
+    .string "I train ICE POKéMON here.\n"
+    .string "DELIBIRD, you're up!$"
 
 SaffronCity_Gym_Text_CameronDefeat::
     .string "Ow!\n"
@@ -119,10 +111,8 @@ SaffronCity_Gym_Text_CameronPostBattle::
     .string "decided to have just one GYM.$"
 
 SaffronCity_Gym_Text_PrestonIntro::
-    .string "SAFFRON POKéMON GYM is famous for\n"
-    .string "training psychics.\p"
-    .string "You want to see SABRINA, don't\n"
-    .string "you? I can tell!$"
+    .string "SWINUB gets the first move.\n"
+    .string "Let's see what you bring!$"
 
 SaffronCity_Gym_Text_PrestonDefeat::
     .string "Arrrgh!$"
@@ -132,14 +122,9 @@ SaffronCity_Gym_Text_PrestonPostBattle::
     .string "read your mind!$"
 
 SaffronCity_Gym_Text_GymGuyAdvice::
-    .string "Yo!\n"
-    .string "Champ in the making!\p"
-    .string "SABRINA's POKéMON use psychic\n"
-    .string "power instead of force.\p"
-    .string "FIGHTING POKéMON are especially\n"
-    .string "weak against PSYCHIC POKéMON.\p"
-    .string "They'll get destroyed before they\n"
-    .string "can even aim a punch!$"
+    .string "AURORA trains ICE POKéMON.\n"
+    .string "ROCK and FIGHTING can help.\l"
+    .string "Her WATER partners can handle FIRE.$"
 
 SaffronCity_Gym_Text_GymGuyPostVictory::
     .string "Psychic power, huh?\p"
@@ -148,13 +133,13 @@ SaffronCity_Gym_Text_GymGuyPostVictory::
 
 SaffronCity_Gym_Text_GymStatue::
     .string "SAFFRON POKéMON GYM\n"
-    .string "LEADER: SABRINA\p"
+    .string "LEADER: AURORA\p"
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}$"
 
 SaffronCity_Gym_Text_GymStatuePlayerWon::
     .string "SAFFRON POKéMON GYM\n"
-    .string "LEADER: SABRINA\p"
+    .string "LEADER: AURORA\p"
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}, {PLAYER}$"
 

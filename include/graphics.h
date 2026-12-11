@@ -2553,6 +2553,8 @@ extern const u32 gTrainerFrontPic_RivalEarly[];
 extern const u32 gTrainerFrontPic_DmvDJTalk[];
 extern const u32 gTrainerFrontPic_DmvDJResult[];
 extern const u32 gTrainerFrontPic_Scientist[];
+extern const u32 gTrainerFrontPic_DmvAurel[];
+extern const u32 gTrainerPalette_DmvAurel[];
 extern const u32 gTrainerFrontPic_LeaderGiovanni[];
 extern const u32 gTrainerFrontPic_RocketGruntM[];
 extern const u32 gTrainerFrontPic_CooltrainerM[];

@@ -150,6 +150,7 @@ const struct MonCoords gTrainerFrontPicCoords[] =
     {.size = 8, .y_offset = 1},
     [TRAINER_PIC_DMV_DJ_TALK] = {.size = 8, .y_offset = 1},
     [TRAINER_PIC_DMV_DJ_RESULT] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_DMV_AUREL] = {.size = 8, .y_offset = 1},
 };
 
 const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
@@ -263,6 +264,7 @@ const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
     TRAINER_SPRITE(RIVAL_EARLY, gTrainerFrontPic_RivalEarly, 0x800),
     TRAINER_SPRITE(SCIENTIST, gTrainerFrontPic_Scientist, 0x800),
     TRAINER_SPRITE(LEADER_GIOVANNI, gTrainerFrontPic_LeaderGiovanni, 0x800),
+    TRAINER_SPRITE(DMV_AUREL, gTrainerFrontPic_DmvAurel, 0x800),
     TRAINER_SPRITE(ROCKET_GRUNT_M, gTrainerFrontPic_RocketGruntM, 0x800),
     TRAINER_SPRITE(COOLTRAINER_M, gTrainerFrontPic_CooltrainerM, 0x800),
     TRAINER_SPRITE(COOLTRAINER_F, gTrainerFrontPic_CooltrainerF, 0x800),
@@ -417,6 +419,7 @@ const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
     TRAINER_PAL(RIVAL_EARLY, gTrainerPalette_RivalEarly),
     TRAINER_PAL(SCIENTIST, gTrainerPalette_Scientist),
     TRAINER_PAL(LEADER_GIOVANNI, gTrainerPalette_LeaderGiovanni),
+    TRAINER_PAL(DMV_AUREL, gTrainerPalette_DmvAurel),
     TRAINER_PAL(ROCKET_GRUNT_M, gTrainerPalette_RocketGruntM),
     TRAINER_PAL(COOLTRAINER_M, gTrainerPalette_CooltrainerM),
     TRAINER_PAL(COOLTRAINER_F, gTrainerPalette_CooltrainerF),

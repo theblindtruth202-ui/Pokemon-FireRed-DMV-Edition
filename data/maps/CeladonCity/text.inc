@@ -49,8 +49,8 @@ CeladonCity_Text_CitySign::
 
 CeladonCity_Text_GymSign::
     .string "CIVIL WAR MEMORIAL GYM\n"
-    .string "LEADER: ERIKA\l"
-    .string "The Nature-Loving Princess!$"
+    .string "LEADER: VESPER\l"
+    .string "DARK SPECIALTY$"
 
 CeladonCity_Text_MansionSign::
     .string "CELADON MANSION$"

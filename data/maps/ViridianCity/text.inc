@@ -118,7 +118,9 @@ ViridianCity_Text_MovesLimitedByPP::
     .string "POKéMON at a HOSPITAL.$"
 
 ViridianCity_Text_GymSign::
-    .string "WASHINGTON MONUMENT GYM$"
+    .string "WASHINGTON MONUMENT GYM\n"
+    .string "LEADER: AUREL\l"
+    .string "DRAGON SPECIALTY$"
 
 ViridianCity_Text_GymDoorsAreLocked::
     .string "VIRIDIAN GYM's doors are locked…$"

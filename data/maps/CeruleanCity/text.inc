@@ -177,6 +177,6 @@ CeruleanCity_Text_BikeShopSign::
 
 CeruleanCity_Text_GymSign::
     .string "JEFFERSON MEMORIAL GYM\n"
-    .string "LEADER: MISTY\l"
-    .string "The Tomboyish Mermaid!$"
+    .string "LEADER: SOLANA\l"
+    .string "PSYCHIC SPECIALTY$"
 
