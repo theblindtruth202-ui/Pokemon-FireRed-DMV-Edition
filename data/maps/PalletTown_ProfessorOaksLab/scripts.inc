@@ -1264,6 +1264,7 @@ PalletTown_ProfessorOaksLab_EventScript_Aide1::
 
 PalletTown_ProfessorOaksLab_EventScript_Aide1GameClear::
 	famechecker FAMECHECKER_OAK, 5
+	goto_if_set FLAG_SYS_NATIONAL_DEX, DMVLab_OfferStarter
 	msgbox PalletTown_ProfessorOaksLab_Text_OakIsGoingToHaveRadioShow
 	release
 	end
@@ -1313,3 +1314,39 @@ PalletTown_ProfessorOaksLab_EventScript_RightSignAlt::
 	msgbox PalletTown_ProfessorOaksLab_Text_AllMonTypesHaveStrongAndWeakPoints
 	releaseall
 	end
+
+DMVLab_OfferStarter::
+	specialvar VAR_0x8004, DMVGetUncaughtStarter
+	goto_if_eq VAR_0x8004, SPECIES_NONE, DMVLab_StarterResearchComplete
+	bufferspeciesname STR_VAR_1, VAR_0x8004
+	msgbox DMVLab_Text_StarterOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DMVLab_StarterRelease
+	givemon VAR_0x8004, 5
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, DMVLab_StarterToPC
+	msgbox DMVLab_Text_StarterJoined
+	goto DMVLab_StarterRelease
+
+DMVLab_StarterToPC::
+	call EventScript_TransferredToPC
+
+DMVLab_StarterRelease::
+	release
+	end
+
+DMVLab_StarterResearchComplete::
+	msgbox DMVLab_Text_StarterResearchComplete
+	release
+	end
+
+DMVLab_Text_StarterOffer::
+	.string "OAK's research program has a\n"
+	.string "{STR_VAR_1} ready for a trainer.\p"
+	.string "Would you like to raise it?$"
+
+DMVLab_Text_StarterJoined::
+	.string "{STR_VAR_1} joined your team!$"
+
+DMVLab_Text_StarterResearchComplete::
+	.string "You've already raised all nine\n"
+	.string "starter species for our research.$"

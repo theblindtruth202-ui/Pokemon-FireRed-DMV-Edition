@@ -458,4 +458,5 @@ gSpecials::
 	def_special DMVShowFaceDJPostBattle
 	def_special DMVHideFace
 	def_special DMVOpenTestCodeScreen
+	def_special DMVGetUncaughtStarter
 gSpecialsEnd::

@@ -44,6 +44,15 @@ def main():
     starters = set(re.findall(r"\{SPECIES_(\w+),", starter_table))
     assert len(starters) == 9
 
+    dojo = source("data/maps/SaffronCity_Dojo/scripts.inc")
+    if re.search(r"^\s*givemon VAR_TEMP_1,", dojo, re.M):
+        for name in re.findall(r"^\s*setvar VAR_TEMP_1, SPECIES_(\w+)", dojo, re.M):
+            scripts[name].add(("SaffronCity_Dojo", "one-time choice"))
+
+    if "givemon VAR_0x8004, 5" in source("data/maps/PalletTown_ProfessorOaksLab/scripts.inc").split("DMVLab_OfferStarter::", 1)[-1]:
+        for name in starters:
+            scripts[name].add(("PalletTown_ProfessorOaksLab", "postgame National Dex gift"))
+
     edges = defaultdict(set)
     parents = defaultdict(set)
     entries = re.split(r"\[SPECIES_(\w+)\]\s*=", source("src/data/pokemon/evolution.h"))

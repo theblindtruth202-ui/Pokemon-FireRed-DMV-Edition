@@ -42,17 +42,18 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_AlreadyTraded::
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientist::
 	lock
 	faceplayer
-	setvar VAR_RESULT, FALSE
-	call_if_set FLAG_REVIVED_AMBER, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckRevivedMtMoonFossil
-	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_RevivedAllFossils
 	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 2, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveRevivedMon
 	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilStillReviving
+	call_if_set FLAG_GOT_FOSSIL_FROM_MT_MOON, DMVLab_CheckSecondFossil
 	call CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckAddHelixFossilToList
 	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ChooseFossilHelix
 	call CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckAddDomeFossilToList
 	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ChooseFossilDome
 	call CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckAddOldAmberToList
 	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ChooseFossilAmber
+	setvar VAR_RESULT, FALSE
+	call_if_set FLAG_REVIVED_AMBER, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckRevivedMtMoonFossil
+	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_RevivedAllFossils
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HaveYouAFossilForMe
 	goto CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
 	end
@@ -283,3 +284,29 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckRevivedDome::
 	goto_if_unset FLAG_REVIVED_DOME, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_SetResultFalse
 	setvar VAR_RESULT, TRUE
 	return
+
+DMVLab_CheckSecondFossil::
+	goto_if_set FLAG_GOT_DOME_FOSSIL, DMVLab_CheckSecondHelix
+	goto_if_unset FLAG_REVIVED_HELIX, DMVLab_Return
+	msgbox DMVLab_Text_SecondFossil
+	giveitem ITEM_DOME_FOSSIL
+	goto_if_eq VAR_RESULT, FALSE, DMVLab_Return
+	setflag FLAG_GOT_DOME_FOSSIL
+	return
+
+DMVLab_CheckSecondHelix::
+	goto_if_set FLAG_GOT_HELIX_FOSSIL, DMVLab_Return
+	goto_if_unset FLAG_REVIVED_DOME, DMVLab_Return
+	msgbox DMVLab_Text_SecondFossil
+	giveitem ITEM_HELIX_FOSSIL
+	goto_if_eq VAR_RESULT, FALSE, DMVLab_Return
+	setflag FLAG_GOT_HELIX_FOSSIL
+	return
+
+DMVLab_Return::
+	return
+
+DMVLab_Text_SecondFossil::
+	.string "Your first restoration gave us a lead.\p"
+	.string "We found a spare fossil of the other\n"
+	.string "kind. It is yours to restore.$"

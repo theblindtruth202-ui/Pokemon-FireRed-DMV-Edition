@@ -1559,6 +1559,21 @@ static const u16 sDMVEvolutionLines[][3] =
     {SPECIES_MUDKIP,     SPECIES_MARSHTOMP,   SPECIES_SWAMPERT},
 };
 
+u16 DMVGetUncaughtStarter(void)
+{
+    u8 i;
+
+    for (i = 0; i < NELEMS(sDMVEvolutionLines); i++)
+    {
+        u16 species = sDMVEvolutionLines[i][0];
+
+        if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
+            return species;
+    }
+
+    return SPECIES_NONE;
+}
+
 // Draw three distinct starter families without restricting their types.
 void DMVGenerateStarterChoices(void)
 {
