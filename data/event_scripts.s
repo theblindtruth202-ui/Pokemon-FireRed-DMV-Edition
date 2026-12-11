@@ -1068,6 +1068,7 @@ EventScript_ResetAllMapFlags::
 	.include "data/scripts/obtain_item.inc"
 	.include "data/scripts/pc.inc"
 	.include "data/scripts/dmv_test_codes.inc"
+	.include "data/scripts/dmv_bus.inc"
 
 Common_ShowEasyChatScreen::
 	fadescreen FADE_TO_BLACK

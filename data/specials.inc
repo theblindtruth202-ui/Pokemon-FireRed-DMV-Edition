@@ -460,4 +460,6 @@ gSpecials::
 	def_special DMVOpenTestCodeScreen
 	def_special DMVGetUncaughtStarter
 	def_special DMVFieldReportHasCaught
+	def_special DMVOpenBusMenu
+	def_special DMVBoardBus
 gSpecialsEnd::

@@ -158,7 +158,9 @@
 
 #define OBJ_EVENT_GFX_DMV_AUREL 152
 
-#define NUM_OBJ_EVENT_GFX     153
+#define OBJ_EVENT_GFX_DMV_BUS_STOP 153
+
+#define NUM_OBJ_EVENT_GFX     154
 
 // These are dynamic object gfx ids.
 // They correspond with the values of the VAR_OBJ_GFX_ID_X vars.

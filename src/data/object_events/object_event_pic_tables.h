@@ -1201,6 +1201,10 @@ static const struct SpriteFrameImage sPicTable_OldAmber[] = {
     overworld_frame(gObjectEventPic_OldAmber, 2, 2, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_DmvBusStop[] = {
+    overworld_frame(gObjectEventPic_DmvBusStop, 2, 4, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_GymSign[] = {
     overworld_frame(gObjectEventPic_GymSign, 2, 4, 0),
 };
