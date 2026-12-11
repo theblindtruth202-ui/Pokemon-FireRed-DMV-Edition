@@ -9,14 +9,14 @@ This branch is the v0.5 artwork workstream, not an approved release.
 - Matching indexed image palettes for these seven graphics resources.
 - DJ overworld silhouette from the v0.4d draft; overworld revisions not yet confirmed on Xbox.
 
-## Prepared, not yet connected to game events
-- `graphics/dmv/portraits/dame_talk.png`
-- `graphics/dmv/portraits/dj_talk.png`
-- `graphics/dmv/portraits/dame_win.png`
-- `graphics/dmv/portraits/dj_win.png`
+## Source hookup clarification — audited December 11, 2026
 
-**The portrait images alone do not make dialogue or victory overlays work.**
-A proper code/UI integration and in-game testing are required before these can be called complete.
+Two **distinct** portrait approaches exist:
+
+1. **Existing trainer battle portraits reused for dialogue:** Current lab scripts invoke `DMVShowFaceDJ`, `DMVShowFaceDame`, `DMVShowFaceDJPostBattle`, and `DMVHideFace`. These are implemented in `src/field_specials.c`, using generic trainer graphics. **Source present; visually untested.** The post-battle choice depends on `gBattleOutcome` and needs win/loss regression testing.
+2. **Separate portrait images prepared but not wired:** `graphics/dmv/portraits/dame_talk.png`, `dj_talk.png`, `dame_win.png`, and `dj_win.png` exist as independent assets. The above callbacks **do not load these four files**. They must not be marked implemented.
+
+Do not conflate code presence with successful Xbox/emulator rendering. Verify palette restore, sprite cleanup, text collision, and win/loss selection in a compiled development build.
 
 ## v0.5 build policy
 No ROM rebuild after every image. Compile `DMV-v05.gba` only after changes are ready for the combined test.
