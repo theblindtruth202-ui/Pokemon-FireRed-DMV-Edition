@@ -50,7 +50,7 @@ tower = {facility_pictures[facility]
 tables = (ROOT / "src/data/trainer_graphics/front_pic_tables.h").read_text()
 graphics = (ROOT / "src/data/graphics/trainers.h").read_text()
 palette_paths = {}
-for tag in sorted(campaign | tower | {"RED", "LEAF"}):
+for tag in sorted(campaign | tower | {"RED", "LEAF", "DMV_DJ_TALK", "DMV_DJ_RESULT"}):
     pic_symbol = re.search(r"TRAINER_SPRITE\(" + tag + r", (\w+),", tables)[1]
     pal_symbol = re.search(r"TRAINER_PAL\(" + tag + r", (\w+)\)", tables)[1]
     png = re.search(r'\b' + pic_symbol + r'\[\].*?"([^"]+)\.4bpp\.lz"', graphics)[1] + ".png"

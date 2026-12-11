@@ -148,6 +148,8 @@ const struct MonCoords gTrainerFrontPicCoords[] =
     {.size = 8, .y_offset = 1},
     {.size = 8, .y_offset = 1},
     {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_DMV_DJ_TALK] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_DMV_DJ_RESULT] = {.size = 8, .y_offset = 1},
 };
 
 const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
@@ -300,6 +302,8 @@ const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
     TRAINER_SPRITE(RUIN_MANIAC, gTrainerFrontPic_RuinManiac, 0x800),
     TRAINER_SPRITE(LADY, gTrainerFrontPic_Lady, 0x800),
     TRAINER_SPRITE(PAINTER, gTrainerFrontPic_Painter, 0x800),
+    TRAINER_SPRITE(DMV_DJ_TALK, gTrainerFrontPic_DmvDJTalk, 0x800),
+    TRAINER_SPRITE(DMV_DJ_RESULT, gTrainerFrontPic_DmvDJResult, 0x800),
 };
 
 const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
@@ -452,4 +456,6 @@ const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
     TRAINER_PAL(RUIN_MANIAC, gTrainerPalette_RuinManiac),
     TRAINER_PAL(LADY, gTrainerPalette_Lady),
     TRAINER_PAL(PAINTER, gTrainerPalette_Painter),
+    TRAINER_PAL(DMV_DJ_TALK, gTrainerPalette_DmvDJTalk),
+    TRAINER_PAL(DMV_DJ_RESULT, gTrainerPalette_DmvDJResult),
 };

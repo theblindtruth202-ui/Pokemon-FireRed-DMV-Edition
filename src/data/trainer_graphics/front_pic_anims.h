@@ -888,4 +888,6 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_RUIN_MANIAC]           = sAnims_RuinManiac,
     [TRAINER_PIC_LADY]                  = sAnims_Lady,
     [TRAINER_PIC_PAINTER]               = sAnims_Painter,
+    [TRAINER_PIC_DMV_DJ_TALK] = sAnims_RivalEarly,
+    [TRAINER_PIC_DMV_DJ_RESULT] = sAnims_ChampionRival,
 };

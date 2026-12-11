@@ -442,6 +442,12 @@ const u32 gTrainerPalette_Lady[] = INCBIN_U32("graphics/trainers/palettes/lady.g
 const u32 gTrainerFrontPic_Painter[] = INCBIN_U32("graphics/trainers/front_pics/painter_front_pic.4bpp.lz");
 const u32 gTrainerPalette_Painter[] = INCBIN_U32("graphics/trainers/palettes/painter.gbapal.lz");
 
+const u32 gTrainerFrontPic_DmvDJTalk[] = INCBIN_U32("graphics/trainers/front_pics/dmv_dj_talk_front_pic.4bpp.lz");
+const u32 gTrainerPalette_DmvDJTalk[] = INCBIN_U32("graphics/trainers/palettes/dmv_dj_talk.gbapal.lz");
+
+const u32 gTrainerFrontPic_DmvDJResult[] = INCBIN_U32("graphics/trainers/front_pics/dmv_dj_result_front_pic.4bpp.lz");
+const u32 gTrainerPalette_DmvDJResult[] = INCBIN_U32("graphics/trainers/palettes/dmv_dj_result.gbapal.lz");
+
 const u8 gTrainerBackPic_Red[] = INCBIN_U8("graphics/trainers/back_pics/red_back_pic.4bpp");
 const u8 gTrainerBackPic_Leaf[] = INCBIN_U8("graphics/trainers/back_pics/leaf_back_pic.4bpp");
 const u8 gTrainerBackPic_Pokedude[] = INCBIN_U8("graphics/trainers/back_pics/pokedude_back_pic.4bpp");

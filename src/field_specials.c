@@ -2680,7 +2680,7 @@ static void DMVShowTrainerFace(u16 trainerPic)
 
 void DMVShowFaceDJ(void)
 {
-    DMVShowTrainerFace(TRAINER_PIC_RIVAL_EARLY);
+    DMVShowTrainerFace(TRAINER_PIC_DMV_DJ_TALK);
 }
 
 void DMVShowFaceDame(void)
@@ -2695,7 +2695,7 @@ void DMVShowFaceDJPostBattle(void)
     if (gBattleOutcome == B_OUTCOME_WON)
         DMVShowTrainerFace(TRAINER_PIC_RED);
     else
-        DMVShowTrainerFace(TRAINER_PIC_CHAMPION_RIVAL);
+        DMVShowTrainerFace(TRAINER_PIC_DMV_DJ_RESULT);
 }
 
 

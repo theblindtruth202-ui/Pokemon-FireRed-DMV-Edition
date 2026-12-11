@@ -4,7 +4,7 @@ Trainer battles use realistic live-action-style cast art created for DMV Edition
 
 ## Coverage
 
-- Campaign map scripts reference 50 opponent portrait IDs. Forty-seven have full-body poses, including the eight Gym Leaders and the Elite Four. DJ’s three portrait poses retain the earlier close framing by request.
+- Campaign map scripts reference 50 opponent portrait IDs. All 50 have full-body poses, including the eight Gym Leaders, the Elite Four and all three stages of DJ’s rival arc. DJ keeps separate close-ups for dialogue and the field result scene.
 - The built-in Trainer Tower sets reference 37 portrait IDs. Twenty-nine overlap the campaign. Eight use separate full-body artwork.
 - Dame Floss and the alternate player retain their front portraits and five-frame rear-facing battle strips. The rear portraits use small pose shifts through the original throw sequence. The original walking, running and cycling graphics, and the Oak introduction art, remain in their existing paths.
 - Trainer names using the same portrait ID share the same portrait. External e-Reader events and other imported opponents may reference IDs beyond the campaign and built-in Trainer Tower sets.
