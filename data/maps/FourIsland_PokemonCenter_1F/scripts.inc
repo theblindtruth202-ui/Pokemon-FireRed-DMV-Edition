@@ -10,7 +10,10 @@ FourIsland_PokemonCenter_1F_OnTransition::
 FourIsland_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message FourIsland_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
 
@@ -25,3 +28,7 @@ FourIsland_PokemonCenter_1F_EventScript_Woman::
 FourIsland_PokemonCenter_1F_EventScript_Gentleman::
 	msgbox FourIsland_PokemonCenter_1F_Text_NewPokemonJournalHasntArrived, MSGBOX_NPC
 	end
+
+FourIsland_PokemonCenter_1F_DmvGreeting::
+	.string "Icefall Clinic\p"
+	.string "Heal your POKéMON?$"

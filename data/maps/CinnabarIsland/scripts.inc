@@ -350,3 +350,17 @@ CinnabarIsland_EventScript_GymSign::
 	msgbox CinnabarIsland_Text_GymSign
 	releaseall
 	end
+
+CinnabarIsland_DmvHospitalSign::
+	msgbox CinnabarIsland_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+CinnabarIsland_DmvHospitalSignText::
+	.string "UM Capital Region Medical$"
+
+CinnabarIsland_DmvShopSign::
+	msgbox CinnabarIsland_DmvShopSignText, MSGBOX_SIGN
+	end
+
+CinnabarIsland_DmvShopSignText::
+	.string "Royal Farms$"

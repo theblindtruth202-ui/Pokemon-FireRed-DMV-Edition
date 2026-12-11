@@ -5,7 +5,7 @@ SevenIsland_Mart_EventScript_Clerk::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message SevenIsland_Mart_DmvGreeting
 	waitmessage
 	pokemart SevenIsland_Mart_Items
 	msgbox Text_PleaseComeAgain
@@ -42,3 +42,7 @@ SevenIsland_Mart_EventScript_Hiker::
 SevenIsland_Mart_EventScript_Fisher::
 	msgbox SevenIsland_Mart_Text_NeedToFishOnSevenIsland, MSGBOX_NPC
 	end
+
+SevenIsland_Mart_DmvGreeting::
+	.string "Canyon Corner Store\p"
+	.string "How can I help you?$"

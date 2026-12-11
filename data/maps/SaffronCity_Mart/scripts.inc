@@ -13,7 +13,7 @@ SaffronCity_Mart_EventScript_Clerk::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message SaffronCity_Mart_DmvGreeting
 	waitmessage
 	pokemart SaffronCity_Mart_Items
 	msgbox Text_PleaseComeAgain
@@ -31,3 +31,7 @@ SaffronCity_Mart_Items::
 	.2byte ITEM_NONE
 	release
 	end
+
+SaffronCity_Mart_DmvGreeting::
+	.string "7-Eleven\p"
+	.string "How can I help you?$"

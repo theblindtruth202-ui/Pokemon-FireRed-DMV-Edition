@@ -65,7 +65,10 @@ SixIsland_PokemonCenter_1F_Movement_PlayerWatchRivalExit::
 SixIsland_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message SixIsland_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
 
@@ -76,3 +79,7 @@ SixIsland_PokemonCenter_1F_EventScript_Hiker::
 SixIsland_PokemonCenter_1F_EventScript_OldMan::
 	msgbox SixIsland_PokemonCenter_1F_Text_SomeMonsEvolveByTradingWithHeldItem, MSGBOX_NPC
 	end
+
+SixIsland_PokemonCenter_1F_DmvGreeting::
+	.string "Water Path Clinic\p"
+	.string "Heal your POKéMON?$"

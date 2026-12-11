@@ -292,3 +292,17 @@ DMVFieldReport_AuroraTicket::
 DMVFieldReport_EnableAurora::
 	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
 	return
+
+VermilionCity_DmvHospitalSign::
+	msgbox VermilionCity_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+VermilionCity_DmvHospitalSignText::
+	.string "MedStar Washington$"
+
+VermilionCity_DmvShopSign::
+	msgbox VermilionCity_DmvShopSignText, MSGBOX_SIGN
+	end
+
+VermilionCity_DmvShopSignText::
+	.string "Streets Market$"

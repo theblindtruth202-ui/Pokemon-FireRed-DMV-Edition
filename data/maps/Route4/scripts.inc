@@ -15,3 +15,10 @@ Route4_EventScript_MtMoonSign::
 Route4_EventScript_RouteSign::
 	msgbox Route4_Text_RouteSign, MSGBOX_SIGN
 	end
+
+Route4_DmvHospitalSign::
+	msgbox Route4_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+Route4_DmvHospitalSignText::
+	.string "Mountain Aid Clinic$"

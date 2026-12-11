@@ -13,7 +13,10 @@ Route10_PokemonCenter_1F_OnTransition::
 Route10_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message Route10_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
 
@@ -59,3 +62,7 @@ Route10_PokemonCenter_1F_EventScript_GetAideRequestInfo::
 	buffernumberstring STR_VAR_1, REQUIRED_OWNED_MONS
 	bufferitemname STR_VAR_2, ITEM_EVERSTONE
 	return
+
+Route10_PokemonCenter_1F_DmvGreeting::
+	.string "Rock Creek Aid Clinic\p"
+	.string "Heal your POKéMON?$"

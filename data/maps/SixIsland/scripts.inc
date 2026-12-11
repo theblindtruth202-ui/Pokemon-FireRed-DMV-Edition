@@ -17,3 +17,17 @@ SixIsland_EventScript_Boy::
 SixIsland_EventScript_IslandSign::
 	msgbox SixIsland_Text_IslandSign, MSGBOX_SIGN
 	end
+
+SixIsland_DmvHospitalSign::
+	msgbox SixIsland_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+SixIsland_DmvHospitalSignText::
+	.string "Water Path Clinic$"
+
+SixIsland_DmvShopSign::
+	msgbox SixIsland_DmvShopSignText, MSGBOX_SIGN
+	end
+
+SixIsland_DmvShopSignText::
+	.string "Water Path Market$"

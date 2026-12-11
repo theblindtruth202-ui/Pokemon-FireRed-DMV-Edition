@@ -122,3 +122,17 @@ SaffronCity_EventScript_SilphProductSign::
 SaffronCity_EventScript_TrainerFanClubSign::
 	msgbox SaffronCity_Text_TrainerFanClubSign, MSGBOX_SIGN
 	end
+
+SaffronCity_DmvShopSign::
+	msgbox SaffronCity_DmvShopSignText, MSGBOX_SIGN
+	end
+
+SaffronCity_DmvShopSignText::
+	.string "7-Eleven$"
+
+SaffronCity_DmvHospitalSign::
+	msgbox SaffronCity_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+SaffronCity_DmvHospitalSignText::
+	.string "Virginia Hospital Center$"

@@ -17,7 +17,7 @@ LavenderTown_Mart_EventScript_Clerk::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message LavenderTown_Mart_DmvGreeting
 	waitmessage
 	pokemart LavenderTown_Mart_Items
 	msgbox Text_PleaseComeAgain
@@ -38,3 +38,7 @@ LavenderTown_Mart_Items::
 	.2byte ITEM_NONE
 	release
 	end
+
+LavenderTown_Mart_DmvGreeting::
+	.string "Murry's\p"
+	.string "How can I help you?$"

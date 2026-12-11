@@ -13,7 +13,7 @@ FuchsiaCity_Mart_EventScript_Clerk::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message FuchsiaCity_Mart_DmvGreeting
 	waitmessage
 	pokemart FuchsiaCity_Mart_Items
 	msgbox Text_PleaseComeAgain
@@ -31,3 +31,7 @@ FuchsiaCity_Mart_Items::
 	.2byte ITEM_NONE
 	release
 	end
+
+FuchsiaCity_Mart_DmvGreeting::
+	.string "Dash In\p"
+	.string "How can I help you?$"

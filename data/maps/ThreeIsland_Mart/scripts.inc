@@ -5,7 +5,7 @@ ThreeIsland_Mart_EventScript_Clerk::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message ThreeIsland_Mart_DmvGreeting
 	waitmessage
 	pokemart ThreeIsland_Mart_Items
 	msgbox Text_PleaseComeAgain
@@ -35,3 +35,7 @@ ThreeIsland_Mart_EventScript_BugCatcher::
 ThreeIsland_Mart_EventScript_Youngster::
 	msgbox ThreeIsland_Mart_Text_BikersWereAboutToTrashMart, MSGBOX_NPC
 	end
+
+ThreeIsland_Mart_DmvGreeting::
+	.string "Grove Corner Market\p"
+	.string "How can I help you?$"

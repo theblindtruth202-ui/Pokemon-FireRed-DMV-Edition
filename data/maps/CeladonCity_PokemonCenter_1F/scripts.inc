@@ -10,7 +10,10 @@ CeladonCity_PokemonCenter_1F_OnTransition::
 CeladonCity_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message CeladonCity_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
 
@@ -25,3 +28,7 @@ CeladonCity_PokemonCenter_1F_EventScript_CooltrainerF::
 CeladonCity_PokemonCenter_1F_EventScript_Youngster::
 	msgbox CeladonCity_PokemonCenter_1F_Text_GoToCyclingRoadIfIHadBike, MSGBOX_NPC
 	end
+
+CeladonCity_PokemonCenter_1F_DmvGreeting::
+	.string "Howard University Hospital\p"
+	.string "Heal your POKéMON?$"

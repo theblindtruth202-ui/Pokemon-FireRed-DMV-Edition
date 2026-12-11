@@ -17,3 +17,10 @@ FiveIsland_EventScript_BugCatcher::
 FiveIsland_EventScript_Fisher::
 	msgbox FiveIsland_Text_BeenGettingBusierAroundHere, MSGBOX_NPC
 	end
+
+FiveIsland_DmvHospitalSign::
+	msgbox FiveIsland_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+FiveIsland_DmvHospitalSignText::
+	.string "Meadow Island Clinic$"

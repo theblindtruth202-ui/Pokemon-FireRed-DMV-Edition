@@ -17,7 +17,7 @@ CeladonCity_DepartmentStore_2F_EventScript_ClerkItems::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message CeladonCity_DepartmentStore_2F_DmvGreeting
 	waitmessage
 	pokemart CeladonCity_DepartmentStore_2F_Items
 	msgbox Text_PleaseComeAgain
@@ -43,7 +43,7 @@ CeladonCity_DepartmentStore_2F_EventScript_ClerkTMs::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message CeladonCity_DepartmentStore_2F_DmvGreeting
 	waitmessage
 	pokemart CeladonCity_DepartmentStore_2F_TMs
 	msgbox Text_PleaseComeAgain
@@ -61,3 +61,7 @@ CeladonCity_DepartmentStore_2F_TMs::
 	.2byte ITEM_NONE
 	release
 	end
+
+CeladonCity_DepartmentStore_2F_DmvGreeting::
+	.string "Each Peach Market\p"
+	.string "How can I help you?$"

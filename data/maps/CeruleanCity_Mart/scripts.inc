@@ -13,7 +13,7 @@ CeruleanCity_Mart_EventScript_Clerk::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message CeruleanCity_Mart_DmvGreeting
 	waitmessage
 	pokemart CeruleanCity_Mart_Items
 	msgbox Text_PleaseComeAgain
@@ -34,3 +34,7 @@ CeruleanCity_Mart_Items::
 	.2byte ITEM_NONE
 	release
 	end
+
+CeruleanCity_Mart_DmvGreeting::
+	.string "Takoma Park Co-op\p"
+	.string "How can I help you?$"

@@ -10,7 +10,10 @@ SaffronCity_PokemonCenter_1F_OnTransition::
 SaffronCity_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message SaffronCity_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
 
@@ -34,3 +37,7 @@ SaffronCity_PokemonCenter_1F_EventScript_YoungsterRocketsGone::
 	msgbox SaffronCity_PokemonCenter_1F_Text_TeamRocketTookOff
 	release
 	end
+
+SaffronCity_PokemonCenter_1F_DmvGreeting::
+	.string "Virginia Hospital Center\p"
+	.string "Heal your POKéMON?$"

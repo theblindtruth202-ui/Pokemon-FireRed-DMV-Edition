@@ -10,7 +10,10 @@ CinnabarIsland_PokemonCenter_1F_OnTransition::
 CinnabarIsland_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message CinnabarIsland_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
 
@@ -138,3 +141,7 @@ CinnabarIsland_PokemonCenter_1F_Movement_PlayerExitWest::
 	delay_16
 	walk_down
 	step_end
+
+CinnabarIsland_PokemonCenter_1F_DmvGreeting::
+	.string "UM Capital Region Medical\p"
+	.string "Heal your POKéMON?$"

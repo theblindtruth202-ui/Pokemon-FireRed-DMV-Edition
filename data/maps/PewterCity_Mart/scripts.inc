@@ -13,7 +13,7 @@ PewterCity_Mart_EventScript_Clerk::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message PewterCity_Mart_DmvGreeting
 	waitmessage
 	pokemart PewterCity_Mart_Items
 	msgbox Text_PleaseComeAgain
@@ -33,3 +33,7 @@ PewterCity_Mart_Items::
 	.2byte ITEM_NONE
 	release
 	end
+
+PewterCity_Mart_DmvGreeting::
+	.string "Yes! Organic Market\p"
+	.string "How can I help you?$"

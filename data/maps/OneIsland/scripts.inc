@@ -104,3 +104,10 @@ OneIsland_EventScript_IslandSign::
 OneIsland_EventScript_PokemonNetCenterSign::
 	msgbox OneIsland_Text_PokemonNetCenterSign, MSGBOX_SIGN
 	end
+
+OneIsland_DmvHospitalSign::
+	msgbox OneIsland_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+OneIsland_DmvHospitalSignText::
+	.string "Harbor Island Hospital$"

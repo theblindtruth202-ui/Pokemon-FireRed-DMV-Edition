@@ -841,3 +841,17 @@ PewterCity_Movement_AideExit3::
 PewterCity_Movement_WalkInPlaceLeft::
 	walk_in_place_left
 	step_end
+
+PewterCity_DmvShopSign::
+	msgbox PewterCity_DmvShopSignText, MSGBOX_SIGN
+	end
+
+PewterCity_DmvShopSignText::
+	.string "Yes! Organic Market$"
+
+PewterCity_DmvHospitalSign::
+	msgbox PewterCity_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+PewterCity_DmvHospitalSignText::
+	.string "Children's National$"

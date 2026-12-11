@@ -10,7 +10,10 @@ ThreeIsland_PokemonCenter_1F_OnTransition::
 ThreeIsland_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message ThreeIsland_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
 
@@ -25,3 +28,7 @@ ThreeIsland_PokemonCenter_1F_EventScript_Lass::
 ThreeIsland_PokemonCenter_1F_EventScript_Rocker::
 	msgbox ThreeIsland_PokemonCenter_1F_Text_PCNetworkCanLinkWithKanto, MSGBOX_NPC
 	end
+
+ThreeIsland_PokemonCenter_1F_DmvGreeting::
+	.string "Island Grove Clinic\p"
+	.string "Heal your POKéMON?$"

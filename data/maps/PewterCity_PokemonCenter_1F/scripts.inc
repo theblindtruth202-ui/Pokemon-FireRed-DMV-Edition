@@ -10,7 +10,10 @@ PewterCity_PokemonCenter_1F_OnTransition::
 PewterCity_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message PewterCity_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
 
@@ -43,3 +46,7 @@ PewterCity_PokemonCenter_1F_EventScript_GBAKid1::
 PewterCity_PokemonCenter_1F_EventScript_GBAKid2::
 	msgbox PewterCity_PokemonCenter_1F_Text_TradingPikachuWithKid, MSGBOX_NPC
 	end
+
+PewterCity_PokemonCenter_1F_DmvGreeting::
+	.string "Children's National\p"
+	.string "Heal your POKéMON?$"

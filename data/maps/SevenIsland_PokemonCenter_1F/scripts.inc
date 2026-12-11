@@ -10,7 +10,10 @@ SevenIsland_PokemonCenter_1F_OnTransition::
 SevenIsland_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message SevenIsland_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
 
@@ -25,3 +28,7 @@ SevenIsland_PokemonCenter_1F_EventScript_Sailor::
 SevenIsland_PokemonCenter_1F_EventScript_Beauty::
 	msgbox SevenIsland_PokemonCenter_1F_Text_CheckOutTrainerTower, MSGBOX_NPC
 	end
+
+SevenIsland_PokemonCenter_1F_DmvGreeting::
+	.string "Canyon Clinic\p"
+	.string "Heal your POKéMON?$"

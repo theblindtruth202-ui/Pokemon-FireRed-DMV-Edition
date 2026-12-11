@@ -10,7 +10,10 @@ FiveIsland_PokemonCenter_1F_OnTransition::
 FiveIsland_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message FiveIsland_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
 
@@ -21,3 +24,7 @@ FiveIsland_PokemonCenter_1F_EventScript_Chef::
 FiveIsland_PokemonCenter_1F_EventScript_CooltrainerF::
 	msgbox FiveIsland_PokemonCenter_1F_Text_YoureOnQuestToCatchEveryMon, MSGBOX_NPC
 	end
+
+FiveIsland_PokemonCenter_1F_DmvGreeting::
+	.string "Meadow Island Clinic\p"
+	.string "Heal your POKéMON?$"

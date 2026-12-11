@@ -177,7 +177,10 @@ OneIsland_PokemonCenter_1F_Movement_StepAsideLeft::
 OneIsland_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message OneIsland_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
 
@@ -561,3 +564,7 @@ OneIsland_PokemonCenter_1F_Movement_BillExit::
 	walk_left
 	walk_down
 	step_end
+
+OneIsland_PokemonCenter_1F_DmvGreeting::
+	.string "Harbor Island Hospital\p"
+	.string "Heal your POKéMON?$"

@@ -5,7 +5,7 @@ FourIsland_Mart_EventScript_Clerk::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message FourIsland_Mart_DmvGreeting
 	waitmessage
 	pokemart FourIsland_Mart_Items
 	msgbox Text_PleaseComeAgain
@@ -29,3 +29,7 @@ FourIsland_Mart_Items::
 FourIsland_Mart_EventScript_Camper::
 	msgbox FourIsland_Mart_Text_IcefallCaveIsFrigid, MSGBOX_NPC
 	end
+
+FourIsland_Mart_DmvGreeting::
+	.string "Island Pantry\p"
+	.string "How can I help you?$"

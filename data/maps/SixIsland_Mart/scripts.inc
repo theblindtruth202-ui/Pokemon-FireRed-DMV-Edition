@@ -5,7 +5,7 @@ SixIsland_Mart_EventScript_Clerk::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message SixIsland_Mart_DmvGreeting
 	waitmessage
 	pokemart SixIsland_Mart_Items
 	msgbox Text_PleaseComeAgain
@@ -33,3 +33,7 @@ SixIsland_Mart_Items::
 SixIsland_Mart_EventScript_Picnicker::
 	msgbox SixIsland_Mart_Text_ShouldBuyMailAndWriteLetter, MSGBOX_NPC
 	end
+
+SixIsland_Mart_DmvGreeting::
+	.string "Water Path Market\p"
+	.string "How can I help you?$"

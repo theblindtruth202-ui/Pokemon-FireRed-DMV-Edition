@@ -10,7 +10,10 @@ CeruleanCity_PokemonCenter_1F_OnTransition::
 CeruleanCity_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message CeruleanCity_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
 
@@ -50,3 +53,7 @@ DMVFieldReport_MR_MIME::
 	msgbox DMVFieldReport_Text_Joined
 	goto DMVFieldReport_End
 	end
+
+CeruleanCity_PokemonCenter_1F_DmvGreeting::
+	.string "Adventist Takoma\p"
+	.string "Heal your POKéMON?$"

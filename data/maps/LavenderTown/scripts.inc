@@ -45,3 +45,17 @@ LavenderTown_EventScript_VolunteerHouseSign::
 LavenderTown_EventScript_PokemonTowerSign::
 	msgbox LavenderTown_Text_PokemonTowerSign, MSGBOX_SIGN
 	end
+
+LavenderTown_DmvHospitalSign::
+	msgbox LavenderTown_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+LavenderTown_DmvHospitalSignText::
+	.string "Providence Hospital$"
+
+LavenderTown_DmvShopSign::
+	msgbox LavenderTown_DmvShopSignText, MSGBOX_SIGN
+	end
+
+LavenderTown_DmvShopSignText::
+	.string "Murry's$"

@@ -13,7 +13,7 @@ VermilionCity_Mart_EventScript_Clerk::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message VermilionCity_Mart_DmvGreeting
 	waitmessage
 	pokemart VermilionCity_Mart_Items
 	msgbox Text_PleaseComeAgain
@@ -32,3 +32,7 @@ VermilionCity_Mart_Items::
 	.2byte ITEM_NONE
 	release
 	end
+
+VermilionCity_Mart_DmvGreeting::
+	.string "Streets Market\p"
+	.string "How can I help you?$"

@@ -17,7 +17,7 @@ CeladonCity_DepartmentStore_4F_EventScript_Clerk::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	message Text_MayIHelpYou
+	message CeladonCity_DepartmentStore_4F_DmvGreeting
 	waitmessage
 	pokemart CeladonCity_DepartmentStore_4F_Items
 	msgbox Text_PleaseComeAgain
@@ -35,3 +35,7 @@ CeladonCity_DepartmentStore_4F_Items::
 	.2byte ITEM_NONE
 	release
 	end
+
+CeladonCity_DepartmentStore_4F_DmvGreeting::
+	.string "Each Peach Market\p"
+	.string "How can I help you?$"

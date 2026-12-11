@@ -54,7 +54,7 @@ ViridianCity_Mart_EventScript_Clerk::
 	faceplayer
 	goto_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 1, ViridianCity_Mart_EventScript_SayHiToOak
 	goto_if_questlog EventScript_ReleaseEnd
-	message Text_MayIHelpYou
+	message ViridianCity_Mart_DmvGreeting
 	waitmessage
 	pokemart ViridianCity_Mart_Items
 	msgbox Text_PleaseComeAgain
@@ -83,3 +83,7 @@ ViridianCity_Mart_EventScript_Woman::
 ViridianCity_Mart_EventScript_Youngster::
 	msgbox ViridianCity_Mart_Text_GotToBuySomePotions, MSGBOX_NPC
 	end
+
+ViridianCity_Mart_DmvGreeting::
+	.string "Good Food Markets\p"
+	.string "How can I help you?$"

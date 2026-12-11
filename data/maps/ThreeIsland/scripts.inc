@@ -384,3 +384,17 @@ ThreeIsland_EventScript_IslandSign::
 ThreeIsland_EventScript_Biker6::
 	msgbox ThreeIsland_Text_IslandBelongsToUs, MSGBOX_NPC
 	end
+
+ThreeIsland_DmvHospitalSign::
+	msgbox ThreeIsland_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+ThreeIsland_DmvHospitalSignText::
+	.string "Island Grove Clinic$"
+
+ThreeIsland_DmvShopSign::
+	msgbox ThreeIsland_DmvShopSignText, MSGBOX_SIGN
+	end
+
+ThreeIsland_DmvShopSignText::
+	.string "Grove Corner Market$"

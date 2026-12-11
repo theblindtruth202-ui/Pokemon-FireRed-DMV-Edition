@@ -215,3 +215,10 @@ TwoIsland_EventScript_JoyfulGameCornerSign::
 TwoIsland_EventScript_FastCurrentSign::
 	msgbox TwoIsland_Text_DangerFastCurrent, MSGBOX_SIGN
 	end
+
+TwoIsland_DmvHospitalSign::
+	msgbox TwoIsland_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+TwoIsland_DmvHospitalSignText::
+	.string "Ferry Landing Clinic$"

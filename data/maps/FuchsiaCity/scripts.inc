@@ -137,3 +137,17 @@ FuchsiaCity_EventScript_OmanyteSign::
 	hidemonpic
 	releaseall
 	end
+
+FuchsiaCity_DmvShopSign::
+	msgbox FuchsiaCity_DmvShopSignText, MSGBOX_SIGN
+	end
+
+FuchsiaCity_DmvShopSignText::
+	.string "Dash In$"
+
+FuchsiaCity_DmvHospitalSign::
+	msgbox FuchsiaCity_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+FuchsiaCity_DmvHospitalSignText::
+	.string "Fort Washington Medical$"

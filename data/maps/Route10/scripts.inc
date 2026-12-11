@@ -15,3 +15,10 @@ Route10_EventScript_SouthRockTunnelSign::
 Route10_EventScript_PowerPlantSign::
 	msgbox Route10_Text_PowerPlant, MSGBOX_SIGN
 	end
+
+Route10_DmvHospitalSign::
+	msgbox Route10_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+Route10_DmvHospitalSignText::
+	.string "Rock Creek Aid Clinic$"

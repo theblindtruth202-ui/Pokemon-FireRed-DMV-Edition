@@ -235,3 +235,17 @@ ViridianCity_EventScript_DoTutorialBattle::
 	giveitem ITEM_TEACHY_TV
 	msgbox ViridianCity_Text_WatchThatToLearnBasics
 	return
+
+ViridianCity_DmvHospitalSign::
+	msgbox ViridianCity_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+ViridianCity_DmvHospitalSignText::
+	.string "Cedar Hill Regional$"
+
+ViridianCity_DmvShopSign::
+	msgbox ViridianCity_DmvShopSignText, MSGBOX_SIGN
+	end
+
+ViridianCity_DmvShopSignText::
+	.string "Good Food Markets$"

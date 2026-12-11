@@ -356,3 +356,17 @@ CeruleanCity_EventScript_GymSign::
 	msgbox CeruleanCity_Text_GymSign
 	releaseall
 	end
+
+CeruleanCity_DmvHospitalSign::
+	msgbox CeruleanCity_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+CeruleanCity_DmvHospitalSignText::
+	.string "Adventist Takoma$"
+
+CeruleanCity_DmvShopSign::
+	msgbox CeruleanCity_DmvShopSignText, MSGBOX_SIGN
+	end
+
+CeruleanCity_DmvShopSignText::
+	.string "Takoma Park Co-op$"

@@ -17,3 +17,17 @@ SevenIsland_EventScript_OldWoman::
 SevenIsland_EventScript_Scientist::
 	msgbox SevenIsland_Text_IslandVirtuallyUntouched, MSGBOX_NPC
 	end
+
+SevenIsland_DmvShopSign::
+	msgbox SevenIsland_DmvShopSignText, MSGBOX_SIGN
+	end
+
+SevenIsland_DmvShopSignText::
+	.string "Canyon Corner Store$"
+
+SevenIsland_DmvHospitalSign::
+	msgbox SevenIsland_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+SevenIsland_DmvHospitalSignText::
+	.string "Canyon Clinic$"

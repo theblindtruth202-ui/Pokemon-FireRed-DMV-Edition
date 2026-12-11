@@ -161,3 +161,17 @@ FourIsland_EventScript_IslandSign::
 FourIsland_EventScript_LoreleisHouseSign::
 	msgbox FourIsland_Text_LoreleisHouse, MSGBOX_SIGN
 	end
+
+FourIsland_DmvHospitalSign::
+	msgbox FourIsland_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+FourIsland_DmvHospitalSignText::
+	.string "Icefall Clinic$"
+
+FourIsland_DmvShopSign::
+	msgbox FourIsland_DmvShopSignText, MSGBOX_SIGN
+	end
+
+FourIsland_DmvShopSignText::
+	.string "Island Pantry$"

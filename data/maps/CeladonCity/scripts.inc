@@ -101,3 +101,17 @@ CeladonCity_EventScript_PrizeExchangeSign::
 CeladonCity_EventScript_GameCornerSign::
 	msgbox CeladonCity_Text_GameCornerSign, MSGBOX_SIGN
 	end
+
+CeladonCity_DmvShopSign::
+	msgbox CeladonCity_DmvShopSignText, MSGBOX_SIGN
+	end
+
+CeladonCity_DmvShopSignText::
+	.string "Each Peach Market$"
+
+CeladonCity_DmvHospitalSign::
+	msgbox CeladonCity_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+CeladonCity_DmvHospitalSignText::
+	.string "Howard University Hospital$"

@@ -65,6 +65,13 @@ IndigoPlateau_PokemonCenter_1F_Items::
 IndigoPlateau_PokemonCenter_1F_EventScript_Nurse::
 	lock
 	faceplayer
-	call EventScript_PkmnCenterNurse
+	goto_if_questlog EventScript_ReleaseEnd
+	message IndigoPlateau_PokemonCenter_1F_DmvGreeting
+	waitmessage
+	call EventScript_PkmnCenterNurse_AskToHeal
 	release
 	end
+
+IndigoPlateau_PokemonCenter_1F_DmvGreeting::
+	.string "Capitol Hill Hospital\p"
+	.string "Heal your POKéMON?$"

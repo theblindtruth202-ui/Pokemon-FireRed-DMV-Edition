@@ -184,3 +184,10 @@ IndigoPlateau_Exterior_Movement_OakLeave::
 IndigoPlateau_Exterior_Movement_OakExitBuilding::
 	walk_down
 	step_end
+
+IndigoPlateau_Exterior_DmvHospitalSign::
+	msgbox IndigoPlateau_Exterior_DmvHospitalSignText, MSGBOX_SIGN
+	end
+
+IndigoPlateau_Exterior_DmvHospitalSignText::
+	.string "Capitol Hill Hospital$"
