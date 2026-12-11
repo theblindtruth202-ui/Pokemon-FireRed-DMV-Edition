@@ -11719,14 +11719,14 @@
                 "species": "SPECIES_GYARADOS"
               },
               {
-                "min_level": 25,
-                "max_level": 35,
-                "species": "SPECIES_SEADRA"
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_CLAMPERL"
               },
               {
-                "min_level": 25,
-                "max_level": 35,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_FEEBAS"
               }
             ]
           }

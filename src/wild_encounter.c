@@ -120,6 +120,16 @@ static u8 ChooseWildMonIndex_Fishing(u8 rod)
     u8 rand = Random() % max(max(ENCOUNTER_CHANCE_FISHING_MONS_OLD_ROD_TOTAL, ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_TOTAL),
                              ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_TOTAL);
 
+#if defined(FIRERED)
+    // National Harbor reserves rolls 91-98 for Clamperl and 99 for Feebas.
+    // The four reclaimed rolls came from this map's Gyarados slot.
+    if (rod == SUPER_ROD
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_CINNABAR_ISLAND)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_CINNABAR_ISLAND)
+     && rand >= 91)
+        return rand == 99 ? 9 : 8;
+#endif
+
     switch (rod)
     {
     case OLD_ROD:
