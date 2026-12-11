@@ -1,0 +1,9 @@
+# Wild encounter habitat rules
+
+Owner decision, December 11, 2026.
+
+- Assign each species to a region and a specific habitat where it thrives. Verify that the habitat exists on the playable map and that the encounter method matches it.
+- Grass alone does not make a species eligible. Use the approved species list for that habitat. Wild Psyduck belongs in a suitable water habitat. Keep Bulbasaur on its starter or gift route unless a suitable wild habitat is approved.
+- U Street currently has no grass habitat. Remove its planned 1% wild Eevee entry from the encounter plan. Keep the existing one-time gift. Any future repeatable wild route needs a suitable habitat.
+- Review legacy encounter tables against this rule before using them as the DMV distribution. FireRed currently lists Psyduck in 16 land encounter tables. Check each map's actual encounter tiles, including caves and grass, when assigning replacement encounters.
+- Check each wild slot by species, map, tile behavior, encounter method and progression gate. Keep gifts and scripted encounters separate in the availability audit.
