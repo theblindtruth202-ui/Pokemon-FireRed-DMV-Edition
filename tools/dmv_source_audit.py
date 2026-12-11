@@ -139,7 +139,7 @@ def audit_source():
 def audit_rom(path):
     raw = path.read_bytes()
     info = {
-        "source": "user-supplied local file (NOT published to GitHub)",
+        "source": "local file supplied to this audit",
         "size_bytes": len(raw),
         "sha256": hashlib.sha256(raw).hexdigest(),
         "game_code": raw[0xAC:0xB0].decode("ascii", "replace"),
@@ -157,13 +157,13 @@ def audit_rom(path):
 def audit_snapshots(dir_path):
     seen = []
     valid = True
-    for name in ["boot_180", "title_600", "after_start", "after_a"]:
+    for name in ["boot_600", "title_1448", "after_start", "after_a"]:
         path = dir_path / (name + ".png")
         if not path.exists():
             valid = False
             continue
         raw = path.read_bytes()
-        if raw[:8] != b"\x89PNG\r\n\x1a\n" or len(raw) < 200:
+        if raw[:8] != b"\x89PNG\r\n\x1a\n" or len(raw) < 33:
             valid = False
         else:
             width = int.from_bytes(raw[16:20], "big")

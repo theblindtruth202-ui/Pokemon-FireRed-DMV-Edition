@@ -1542,10 +1542,15 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     u32 nameHash = 0;
     u32 personalityValue;
     u8 fixedIV;
+    bool8 isDmvRival;
     s32 i, j;
 
     if (trainerNum == TRAINER_SECRET_BASE)
         return 0;
+
+    isDmvRival = gTrainers[trainerNum].trainerPic == TRAINER_PIC_RIVAL_EARLY
+                    || gTrainers[trainerNum].trainerPic == TRAINER_PIC_RIVAL_LATE
+                    || gTrainers[trainerNum].trainerPic == TRAINER_PIC_CHAMPION_RIVAL;
 
     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER
      && !(gBattleTypeFlags & (BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_TOWER)))
@@ -1570,26 +1575,32 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
             {
                 const struct TrainerMonNoItemDefaultMoves *partyData = gTrainers[trainerNum].party.NoItemDefaultMoves;
 
-                for (j = 0; gSpeciesNames[partyData[i].species][j] != EOS; j++)
-                    nameHash += gSpeciesNames[partyData[i].species][j];
+                u16 originalSpecies = partyData[i].species;
+                u16 species = isDmvRival ? DMVGetRivalPokemonSpecies(originalSpecies) : originalSpecies;
+
+                for (j = 0; gSpeciesNames[originalSpecies][j] != EOS; j++)
+                    nameHash += gSpeciesNames[originalSpecies][j];
 
                 personalityValue += nameHash << 8;
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                CreateMon(&party[i], species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
                 break;
             }
             case F_TRAINER_PARTY_CUSTOM_MOVESET:
             {
                 const struct TrainerMonNoItemCustomMoves *partyData = gTrainers[trainerNum].party.NoItemCustomMoves;
 
-                for (j = 0; gSpeciesNames[partyData[i].species][j] != EOS; j++)
-                    nameHash += gSpeciesNames[partyData[i].species][j];
+                u16 originalSpecies = partyData[i].species;
+                u16 species = isDmvRival ? DMVGetRivalPokemonSpecies(originalSpecies) : originalSpecies;
+
+                for (j = 0; gSpeciesNames[originalSpecies][j] != EOS; j++)
+                    nameHash += gSpeciesNames[originalSpecies][j];
 
                 personalityValue += nameHash << 8;
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                CreateMon(&party[i], species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
 
-                for (j = 0; j < MAX_MON_MOVES; j++)
+                for (j = 0; species == originalSpecies && j < MAX_MON_MOVES; j++)
                 {
                     SetMonData(&party[i], MON_DATA_MOVE1 + j, &partyData[i].moves[j]);
                     SetMonData(&party[i], MON_DATA_PP1 + j, &gBattleMoves[partyData[i].moves[j]].pp);
@@ -1600,12 +1611,15 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
             {
                 const struct TrainerMonItemDefaultMoves *partyData = gTrainers[trainerNum].party.ItemDefaultMoves;
 
-                for (j = 0; gSpeciesNames[partyData[i].species][j] != EOS; j++)
-                    nameHash += gSpeciesNames[partyData[i].species][j];
+                u16 originalSpecies = partyData[i].species;
+                u16 species = isDmvRival ? DMVGetRivalPokemonSpecies(originalSpecies) : originalSpecies;
+
+                for (j = 0; gSpeciesNames[originalSpecies][j] != EOS; j++)
+                    nameHash += gSpeciesNames[originalSpecies][j];
 
                 personalityValue += nameHash << 8;
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                CreateMon(&party[i], species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
 
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
                 break;
@@ -1614,41 +1628,24 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
             {
                 const struct TrainerMonItemCustomMoves *partyData = gTrainers[trainerNum].party.ItemCustomMoves;
 
-                for (j = 0; gSpeciesNames[partyData[i].species][j] != EOS; j++)
-                    nameHash += gSpeciesNames[partyData[i].species][j];
+                u16 originalSpecies = partyData[i].species;
+                u16 species = isDmvRival ? DMVGetRivalPokemonSpecies(originalSpecies) : originalSpecies;
+
+                for (j = 0; gSpeciesNames[originalSpecies][j] != EOS; j++)
+                    nameHash += gSpeciesNames[originalSpecies][j];
 
                 personalityValue += nameHash << 8;
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                CreateMon(&party[i], species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
 
-                for (j = 0; j < MAX_MON_MOVES; j++)
+                for (j = 0; species == originalSpecies && j < MAX_MON_MOVES; j++)
                 {
                     SetMonData(&party[i], MON_DATA_MOVE1 + j, &partyData[i].moves[j]);
                     SetMonData(&party[i], MON_DATA_PP1 + j, &gBattleMoves[partyData[i].moves[j]].pp);
                 }
                 break;
             }
-            }
-        }
-
-        // DMV Edition: DJ retains his randomly chosen starter through the
-        // early, late, and championship rival battle trainer parties.
-        if (gTrainers[trainerNum].trainerPic == TRAINER_PIC_RIVAL_EARLY
-         || gTrainers[trainerNum].trainerPic == TRAINER_PIC_RIVAL_LATE
-         || gTrainers[trainerNum].trainerPic == TRAINER_PIC_CHAMPION_RIVAL)
-        {
-            for (i = 0; i < gTrainers[trainerNum].partySize; i++)
-            {
-                u16 oldSpecies = GetMonData(&party[i], MON_DATA_SPECIES);
-                u16 newSpecies = DMVGetRivalPokemonSpecies(oldSpecies);
-                if (newSpecies != oldSpecies)
-                {
-                    u8 level = GetMonData(&party[i], MON_DATA_LEVEL);
-                    u16 heldItem = GetMonData(&party[i], MON_DATA_HELD_ITEM);
-                    CreateMon(&party[i], newSpecies, level, fixedIV, FALSE, 0, OT_ID_RANDOM_NO_SHINY, 0);
-                    SetMonData(&party[i], MON_DATA_HELD_ITEM, &heldItem);
-                }
             }
         }
 

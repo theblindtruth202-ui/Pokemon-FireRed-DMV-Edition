@@ -5,6 +5,8 @@
 #include "link.h"
 #include "pokedex.h"
 #include "item_menu.h"
+#include "item.h"
+#include "region_map.h"
 #include "party_menu.h"
 #include "save.h"
 #include "link_rfu.h"
@@ -34,6 +36,7 @@
 #include "option_menu.h"
 #include "save_menu_util.h"
 #include "help_system.h"
+#include "constants/items.h"
 #include "constants/songs.h"
 #include "constants/field_weather.h"
 #include "sloopsvc.h"
@@ -49,6 +52,7 @@ enum StartMenuOption
     STARTMENU_EXIT,
     STARTMENU_RETIRE,
     STARTMENU_PLAYER2,
+    STARTMENU_MAP,
     MAX_STARTMENU_ITEMS
 };
 
@@ -83,6 +87,7 @@ static bool8 StartMenuPokedexCallback(void);
 static bool8 StartMenuPokemonCallback(void);
 static bool8 StartMenuBagCallback(void);
 static bool8 StartMenuPlayerCallback(void);
+static bool8 StartMenuMapCallback(void);
 static bool8 StartMenuSaveCallback(void);
 static bool8 StartMenuOptionCallback(void);
 static bool8 StartMenuExitCallback(void);
@@ -117,6 +122,8 @@ static void CloseStartMenu(void);
 // A graphic app-icon grid is planned for a later separately tested art/UI pass.
 static const u8 sDMVAppDex[]      = _("DEX APP");
 static const u8 sDMVAppTeam[]     = _("MY TEAM");
+static const u8 sDMVAppMap[]      = _("MAP");
+static const u8 sDMVMapHelp[]     = _("View your TOWN MAP.");
 static const u8 sDMVAppBag[]      = _("BAG");
 static const u8 sDMVAppTrainer[]  = _("PROFILE");
 static const u8 sDMVAppSave[]     = _("SAVE");
@@ -134,7 +141,8 @@ static const struct MenuAction sStartMenuActionTable[] = {
     [STARTMENU_OPTION]  = { sDMVAppSettings,  {.u8_void = StartMenuOptionCallback} },
     [STARTMENU_EXIT]    = { sDMVAppClose,    {.u8_void = StartMenuExitCallback} },
     [STARTMENU_RETIRE]  = { sDMVAppRetire,  {.u8_void = StartMenuSafariZoneRetireCallback} },
-    [STARTMENU_PLAYER2] = { sDMVAppTrainer,  {.u8_void = StartMenuLinkPlayerCallback} }
+    [STARTMENU_PLAYER2] = { sDMVAppTrainer,  {.u8_void = StartMenuLinkPlayerCallback} },
+    [STARTMENU_MAP]     = { sDMVAppMap, {.u8_void = StartMenuMapCallback} }
 };
 
 static const struct WindowTemplate sSafariZoneStatsWindowTemplate = {
@@ -156,7 +164,8 @@ static const u8 *const sStartMenuDescPointers[] = {
     gStartMenuDesc_Option,
     gStartMenuDesc_Exit,
     gStartMenuDesc_Retire,
-    gStartMenuDesc_Player
+    gStartMenuDesc_Player,
+    sDMVMapHelp
 };
 
 static const struct BgTemplate sBGTemplates_AfterLinkSaveMessage[] = {
@@ -230,6 +239,8 @@ static void SetUpStartMenu_NormalField(void)
         AppendToStartMenuItems(STARTMENU_POKEMON);
     AppendToStartMenuItems(STARTMENU_BAG);
     AppendToStartMenuItems(STARTMENU_PLAYER);
+    if (CheckBagHasItem(ITEM_TOWN_MAP, 1))
+        AppendToStartMenuItems(STARTMENU_MAP);
     AppendToStartMenuItems(STARTMENU_SAVE);
     AppendToStartMenuItems(STARTMENU_OPTION);
     AppendToStartMenuItems(STARTMENU_EXIT);
@@ -531,6 +542,18 @@ static bool8 StartMenuPlayerCallback(void)
         DestroySafariZoneStatsWindow();
         CleanupOverworldWindowsAndTilemaps();
         ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static bool8 StartMenuMapCallback(void)
+{
+    if (!gPaletteFade.active)
+    {
+        PlayRainStoppingSoundEffect();
+        CleanupOverworldWindowsAndTilemaps();
+        InitRegionMapWithExitCB(REGIONMAP_TYPE_NORMAL, CB2_ReturnToFieldWithOpenMenu);
         return TRUE;
     }
     return FALSE;

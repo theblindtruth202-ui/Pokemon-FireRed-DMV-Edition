@@ -43,7 +43,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential gcc-arm-none-eabi binutils-arm-none-eabi \
-            libpng-dev pkg-config libmgba-dev
+            libnewlib-arm-none-eabi libpng-dev pkg-config libmgba-dev
           arm-none-eabi-gcc --version | head -n 1
           cc --version | head -n 1
 
@@ -58,44 +58,32 @@ jobs:
           python3 tools/dmv_source_audit.py --out qa-output/source-audit.json \
             2>&1 | tee qa-output/logs/source-audit.log
 
-      - name: Checkout original agbcc toolchain
-        uses: actions/checkout@v4
-        with:
-          repository: pret/agbcc
-          path: agbcc
-
-      - name: Install agbcc
-        run: |
-          set -o pipefail
-          (cd agbcc && ./build.sh && ./install.sh ../) \
-            2>&1 | tee qa-output/logs/agbcc.log
-
       - name: Build isolated development GBA ROM
         run: |
           set -o pipefail
           make -j2 modern 2>&1 | tee qa-output/logs/game-build.log
-          test -s pokefirered.gba
-          sha256sum pokefirered.gba | tee qa-output/logs/rom-sha256.txt
+          test -s pokefirered_modern.gba
+          sha256sum pokefirered_modern.gba | tee qa-output/logs/rom-sha256.txt
           git rev-parse HEAD | tee qa-output/logs/source-commit.txt
           # Never upload or commit the copyrighted ROM.
 
       - name: Compile mGBA headless smoke harness
         run: |
           set -o pipefail
-          cc -std=c11 -O2 -Wall -Wextra -o build/dmv_mgba_smoke \
+          cc -std=gnu11 -O2 -Wall -Wextra -o build/dmv_mgba_smoke \
             tools/dmv_mgba_smoke.c -lmgba 2>&1 \
             | tee qa-output/logs/emulator-compile.log
 
       - name: Run mGBA and take four screenshots
         run: |
           set -o pipefail
-          timeout 120s build/dmv_mgba_smoke pokefirered.gba qa-output/screens \
+          timeout 120s build/dmv_mgba_smoke pokefirered_modern.gba qa-output/screens \
             2>&1 | tee qa-output/logs/emulator-run.log
 
       - name: Validate runtime screenshots and ROM header
         run: |
           set -o pipefail
-          python3 tools/dmv_source_audit.py --rom pokefirered.gba \
+          python3 tools/dmv_source_audit.py --rom pokefirered_modern.gba \
             --screenshots qa-output/screens --out qa-output/rom-and-emulator-audit.json \
             2>&1 | tee qa-output/logs/final-audit.log
 

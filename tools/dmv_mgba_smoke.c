@@ -1,6 +1,6 @@
 /*
  * Pokémon FireRed DMV Edition: headless mGBA boot smoke test.
- * Build on Ubuntu: cc -std=c11 -O2 -Wall -Wextra -o dmv_mgba_smoke \
+ * Build on Ubuntu: cc -std=gnu11 -O2 -Wall -Wextra -o dmv_mgba_smoke \
  *                    tools/dmv_mgba_smoke.c -lmgba
  * Usage: dmv_mgba_smoke path/to/pokefirered.gba report-directory
  *
@@ -9,11 +9,23 @@
  * All ROMs remain on the ephemeral CI runner and are never uploaded.
  */
 #include <mgba/core/core.h>
+#include <mgba/core/log.h>
 #include <mgba-util/vfs.h>
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+static void report_emulator_log(struct mLogger *logger, int category, enum mLogLevel level,
+                                const char *format, va_list args)
+{
+    (void)logger;
+    if (level & (mLOG_FATAL | mLOG_ERROR | mLOG_WARN)) {
+        fprintf(stderr, "%s: ", mLogCategoryName(category));
+        vfprintf(stderr, format, args);
+        fputc('\n', stderr);
+    }
+}
 
 static int capture(struct mCore *core, const char *dir, const char *name)
 {
@@ -50,6 +62,9 @@ int main(int argc, char **argv)
         return 2;
     }
 
+    struct mLogger logger = { .log = report_emulator_log };
+    mLogSetDefaultLogger(&logger);
+
     struct mCore *core = mCoreFind(argv[1]);
     if (!core) {
         fprintf(stderr, "Cannot identify compatible game ROM\n");
@@ -69,14 +84,14 @@ int main(int argc, char **argv)
     }
 
     unsigned width = 0, height = 0;
-    core->baseVideoSize(core, &width, &height);
+    core->desiredVideoDimensions(core, &width, &height);
     if (!width || !height || width > 1024 || height > 1024) {
         fprintf(stderr, "Invalid video dimensions: %ux%u\n", width, height);
         mCoreConfigDeinit(&core->config);
         core->deinit(core);
         return 6;
     }
-    mColor *video = calloc((size_t)width * height, sizeof *video);
+    color_t *video = calloc((size_t)width * height, sizeof *video);
     if (!video) {
         fprintf(stderr, "Out of memory for video buffer\n");
         mCoreConfigDeinit(&core->config);
@@ -89,19 +104,21 @@ int main(int argc, char **argv)
 
     /* FireRed's intro/title timing varies; these are screenshot checkpoints,
        not assertions that a specific story screen has appeared. */
-    frames(core, 180, 0);
-    int ok = capture(core, argv[2], "boot_180");
-    frames(core, 420, 0);
-    ok &= capture(core, argv[2], "title_600");
-    frames(core, 4, 1u << 3);  /* START */
+    frames(core, 600, 0);
+    int ok = capture(core, argv[2], "boot_600");
+    frames(core, 480, 0);
+    frames(core, 4, 1u << 3);  /* Skip the intro animation. */
+    frames(core, 364, 0);
+    ok &= capture(core, argv[2], "title_1448");
+    frames(core, 4, 1u << 3);  /* Open the title menu. */
     frames(core, 120, 0);
     ok &= capture(core, argv[2], "after_start");
-    frames(core, 4, 1u << 0);  /* A */
+    frames(core, 4, 1u << 0);  /* Select New Game with clean save RAM. */
     frames(core, 240, 0);
     ok &= capture(core, argv[2], "after_a");
 
     printf("ROM=%s FRAMES=%u VIDEO=%ux%u SCREENSHOT_STATUS=%s\n",
-           argv[1], 968u, width, height, ok ? "success" : "failure");
+           argv[1], 1816u, width, height, ok ? "success" : "failure");
 
     free(video);
     mCoreConfigDeinit(&core->config);

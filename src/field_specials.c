@@ -1559,33 +1559,28 @@ static const u16 sDMVEvolutionLines[][3] =
     {SPECIES_MUDKIP,     SPECIES_MARSHTOMP,   SPECIES_SWAMPERT},
 };
 
-// One random Grass, Fire, and Water starter per New Game, shuffled into
-// the three lab ball positions. All are first-stage, non-legendary.
+// Draw three distinct starter families without restricting their types.
 void DMVGenerateStarterChoices(void)
 {
-    u16 picks[3];
-    u16 temp;
-    s32 i;
-    s32 j;
+    u8 remaining[NELEMS(sDMVEvolutionLines)];
+    u16 slot;
+    u16 i;
 
     if (VarGet(VAR_DMV_STARTER_0) != SPECIES_NONE)
         return;
 
-    picks[0] = sDMVEvolutionLines[Random() % 3][0];
-    picks[1] = sDMVEvolutionLines[3 + Random() % 3][0];
-    picks[2] = sDMVEvolutionLines[6 + Random() % 3][0];
+    for (i = 0; i < NELEMS(remaining); i++)
+        remaining[i] = i;
 
-    for (i = 2; i > 0; i--)
+    for (slot = 0; slot < NELEMS(sStarterSpecies); slot++)
     {
-        j = Random() % (i + 1);
-        temp = picks[i];
-        picks[i] = picks[j];
-        picks[j] = temp;
-    }
+        u16 last = NELEMS(remaining) - slot - 1;
+        u16 choice = Random() % (last + 1);
+        u16 species = sDMVEvolutionLines[remaining[choice]][0];
 
-    VarSet(VAR_DMV_STARTER_0, picks[0]);
-    VarSet(VAR_DMV_STARTER_1, picks[1]);
-    VarSet(VAR_DMV_STARTER_2, picks[2]);
+        VarSet(VAR_DMV_STARTER_0 + slot, species);
+        remaining[choice] = remaining[last];
+    }
 }
 
 // Replaces only DJ's normal starter line (not his other Pokémon).

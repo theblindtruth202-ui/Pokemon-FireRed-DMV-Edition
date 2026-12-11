@@ -22,6 +22,10 @@ SixIsland_Mart_Items::
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_MAX_REPEL
 	.2byte ITEM_DREAM_MAIL
+	.2byte ITEM_KINGS_ROCK
+	.2byte ITEM_METAL_COAT
+	.2byte ITEM_DRAGON_SCALE
+	.2byte ITEM_UP_GRADE
 	.2byte ITEM_NONE
 	release
 	end
