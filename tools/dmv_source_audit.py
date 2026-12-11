@@ -45,7 +45,8 @@ def audit_source():
     check("Dedicated 4-character code input",
           "#define NAMING_SCREEN_DMV_TEST_CODE 5" in naming_h
           and ".maxChars = 4" in naming
-          and ".initialPage = KBPAGE_SYMBOLS" in naming,
+          and ".initialPage = KBPAGE_SYMBOLS" in naming
+          and "[NAMING_SCREEN_DMV_TEST_CODE] = DrawNormalTextEntryBox" in naming,
           "isolated naming screen, not player or rival name")
     check("Development-only shortcut present",
           "JOY_NEW(SELECT_BUTTON)" in start

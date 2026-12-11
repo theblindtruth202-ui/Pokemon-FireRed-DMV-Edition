@@ -6,6 +6,8 @@
 #include "help_system.h"
 #include "list_menu.h"
 #include "strings.h"
+#include "start_menu.h"
+#include "task.h"
 #include "constants/songs.h"
 
 #define ZERO 0
@@ -46,6 +48,10 @@ u8 RunHelpSystemCallback(void)
     case 0:
         sInHelpSystem = 0;
         if (gSaveBlock2Ptr->optionsButtonMode != OPTIONS_BUTTON_MODE_HELP)
+            return 0;
+        // Let the phone handle its developer shortcut before opening Help.
+        if (JOY_HELD(L_BUTTON) && JOY_HELD(R_BUTTON)
+         && FuncIsActiveTask(Task_StartMenuHandleInput))
             return 0;
         if (JOY_NEW(R_BUTTON) && gHelpSystemToggleWithRButtonDisabled == TRUE)
             return 0;

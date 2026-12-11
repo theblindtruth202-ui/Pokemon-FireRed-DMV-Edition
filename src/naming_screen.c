@@ -632,14 +632,21 @@ static u8 CurrentPageToKeyboardId(void)
     return sPageToKeyboardId[sNamingScreen->currentPage];
 }
 
+static const u32 *const sKeyboardPageTilemaps[KBPAGE_COUNT] = {
+    [KBPAGE_SYMBOLS]       = gNamingScreenKeyboardSymbols_Tilemap,
+    [KBPAGE_LETTERS_UPPER] = gNamingScreenKeyboardUpper_Tilemap,
+    [KBPAGE_LETTERS_LOWER] = gNamingScreenKeyboardLower_Tilemap
+};
+
 static bool8 MainState_FadeIn(void)
 {
+    u8 page = sNamingScreen->currentPage;
+
     DecompressToBgTilemapBuffer(3, gNamingScreenBackground_Tilemap);
-    sNamingScreen->currentPage = KBPAGE_LETTERS_UPPER;
-    DecompressToBgTilemapBuffer(2, gNamingScreenKeyboardLower_Tilemap);
-    DecompressToBgTilemapBuffer(1, gNamingScreenKeyboardUpper_Tilemap);
-    PrintKeyboardKeys(sNamingScreen->windows[WIN_KB_PAGE_2], KEYBOARD_LETTERS_LOWER);
-    PrintKeyboardKeys(sNamingScreen->windows[WIN_KB_PAGE_1], KEYBOARD_LETTERS_UPPER);
+    DecompressToBgTilemapBuffer(2, sKeyboardPageTilemaps[(page + 1) % KBPAGE_COUNT]);
+    DecompressToBgTilemapBuffer(1, sKeyboardPageTilemaps[page]);
+    PrintKeyboardKeys(sNamingScreen->windows[WIN_KB_PAGE_2], CurrentPageToNextKeyboardId());
+    PrintKeyboardKeys(sNamingScreen->windows[WIN_KB_PAGE_1], CurrentPageToKeyboardId());
     DrawTextEntry();
     DrawTextEntryBox();
     PrintControls();
@@ -1728,7 +1735,8 @@ static void (*const sDrawTextEntryBoxFuncs[])(void) =
     [NAMING_SCREEN_BOX]        = DrawNormalTextEntryBox,
     [NAMING_SCREEN_CAUGHT_MON] = DrawMonTextEntryBox,
     [NAMING_SCREEN_NICKNAME]   = DrawMonTextEntryBox,
-    [NAMING_SCREEN_RIVAL]      = DrawNormalTextEntryBox
+    [NAMING_SCREEN_RIVAL]      = DrawNormalTextEntryBox,
+    [NAMING_SCREEN_DMV_TEST_CODE] = DrawNormalTextEntryBox
 };
 
 static void DrawTextEntryBox(void)
@@ -1954,12 +1962,6 @@ static void PrintKeyboardKeys(u8 window, u8 page)
     PutWindowTilemap(window);
 }
 
-static const u32 *const sNextKeyboardPageTilemaps[] = {
-    [KBPAGE_SYMBOLS]       = gNamingScreenKeyboardUpper_Tilemap,
-    [KBPAGE_LETTERS_UPPER] = gNamingScreenKeyboardLower_Tilemap,
-    [KBPAGE_LETTERS_LOWER] = gNamingScreenKeyboardSymbols_Tilemap
-};
-
 static void DrawKeyboardPageOnDeck(void)
 {
     u8 bgId;
@@ -1981,7 +1983,7 @@ static void DrawKeyboardPageOnDeck(void)
         windowId = sNamingScreen->windows[WIN_KB_PAGE_2];
     }
 
-    DecompressToBgTilemapBuffer(bgId, sNextKeyboardPageTilemaps[sNamingScreen->currentPage]);
+    DecompressToBgTilemapBuffer(bgId, sKeyboardPageTilemaps[(sNamingScreen->currentPage + 1) % KBPAGE_COUNT]);
     PrintKeyboardKeys(windowId, CurrentPageToNextKeyboardId());
     CopyBgTilemapBufferToVram(bgId_copy);
 }

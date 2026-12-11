@@ -1,8 +1,8 @@
 # DMV Edition — Developer Test Codes v0.1
 
-**Status:** Source implemented on isolated branch; **not yet compiled or tested in RetroArch/Xbox**.
+**Status:** The development build compiled and reached the numeric test-code screen in mGBA. Code 1001 reached the Pokémon Lab on a fresh test save. Xbox and full destination coverage are pending.
 
-**Branch:** `dev/dmv-test-codes-v01`; based on `dev/dmv-v05-artwork` at `1965687f10ceea3eb07ae4e2004854635fd06ebf`.
+**Branch:** `dev/dmv-mgba-automation-v01`. The original implementation is tracked in `dev/dmv-test-codes-v01`.
 
 ## Purpose
 Enable the developer to type a short code in-game and go directly to a test location. Stop requiring hours of story replay just to inspect sprite, terrain, dialogue, battle or encounter work.
@@ -11,7 +11,7 @@ Enable the developer to type a short code in-game and go directly to a test loca
 
 1. Start a **separate TEST save** (or create a RetroArch save state).
 2. Open **TBT PHONE** (Start menu) while walking in the overworld.
-3. **Hold L and R; press SELECT**. Disabled during link/Union Room and Safari Zone play.
+3. **Press L and R together, then press SELECT while holding both.** In Help mode, pressing just one shoulder button opens Help. The shortcut is disabled during link/Union Room and Safari Zone play.
 4. Read the warning, select **YES**.
 5. Use the numeric-first 4-character keyboard headed **DMV TEST CODE**.
 6. Enter a code, select **OK**; the game uses the original event-script warp system.
@@ -39,7 +39,7 @@ Enable the developer to type a short code in-game and go directly to a test loca
 - **These are map checkpoints, not fully initialized story scenarios.** If a scene needs badges, story flags, quest progress or a special team, a separate controlled scenario code must be designed, tested and approved.
 - Do not save over a normal playthrough after using a developer warp. Use a disposable test save, separate battery save or save state. Map-enter events can indirectly alter progression.
 - Code input is not a password or security system; it is a development convenience. Production releases must remove or disable the shortcut.
-- Current code is on a development branch, not master, and has **no validated GBA build or Xbox playtest evidence**.
+- Current evidence covers a locally compiled FireRed Rev. 0 development build running in mGBA. Xbox playtesting is pending.
 - The route IDs use existing warp-event 0 at each map; these spawn points need in-game collision/transition checks before marking as passed.
 
 ## Test acceptance checklist
@@ -47,9 +47,9 @@ Enable the developer to type a short code in-game and go directly to a test loca
 | ID | Test | Expected | Status |
 | --- | --- | --- | --- |
 | TC-01 | Open start menu normally | Standard TBT Phone features unaffected | Untested |
-| TC-02 | L+R+SELECT in normal overworld | Opens confirmation, then numeric code keyboard | Untested |
+| TC-02 | L+R+SELECT in normal overworld | Opens confirmation, then numeric code keyboard | Passed in mGBA with default Help mode |
 | TC-03 | Cancel at confirmation | Stay at original map and retain all save data | Untested |
-| TC-04 | Enter 1001 | Arrive at Oak laboratory entry without corrupting the lab story | Untested |
+| TC-04 | Enter 1001 | Arrive at Oak laboratory entry without corrupting the lab story | Arrival observed in mGBA. Lab progression needs a separate run. |
 | TC-05 | Enter 1200 | Arrive at Takoma safely; preserve party and inventory | Untested |
 | TC-06 | Enter 1000 after a code | Can return to Anacostia | Untested |
 | TC-07 | Enter 9999 | Show invalid message; stay at original location | Untested |
