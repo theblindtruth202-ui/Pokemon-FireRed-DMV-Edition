@@ -47,3 +47,21 @@ The street-facing facilities use DMV-inspired façades and read their new names 
 | Five Island | Gambrel-roof farm pavilion with a wide porch |
 | Six Island | Raised monitor roof, clapboard walls, and round windows |
 | Seven Island | Stepped adobe parapet, slit windows, and a shaded arch |
+
+## Storefront architecture
+
+| Location | Exterior |
+| --- | --- |
+| Congress Heights | Brick rowhouse bays, a striped awning, and a produce display |
+| Brookland | Arched brick parapet, canvas canopy, and pantry shelves |
+| Takoma | Craftsman front gable and timber porch posts |
+| Navy Yard | Sawtooth warehouse roof and steel-framed storefront |
+| Deanwood | Low bungalow hip roof, clapboard siding, and porch fascia |
+| U Street | Multistory Art Deco market hall with a theater-style marquee |
+| Oxon Hill | Low roadside storefront, raised sign block, and long canopy |
+| National Harbor | Boardwalk shop with a dock-office roof and scalloped canopy |
+| Clarendon | Glass storefront with a raised, illuminated entrance panel |
+| Three Island | Side-gabled orchard shed with fruit crates |
+| Four Island | Steep chalet roof and braced timber entry |
+| Six Island | Raised boathouse roof with a braced dock entrance |
+| Seven Island | Stepped adobe parapet and shaded display window |
