@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Basic dependency-free validation for DMV v0.5 GBA artwork."""
 from pathlib import Path
+import re
 import struct
 import zlib
 import sys
@@ -12,6 +13,7 @@ FILES = {
 "graphics/trainers/front_pics/rival_late_front_pic.png": (64,64),
 "graphics/trainers/front_pics/champion_rival_front_pic.png": (64,64),
 "graphics/trainers/back_pics/red_back_pic.png": (64,320),
+"graphics/trainers/back_pics/leaf_back_pic.png": (64,320),
 "graphics/oak_speech/red/pic.png": (64,96),
 "graphics/oak_speech/rival/pic.png": (64,96),
 "graphics/dmv/portraits/dame_talk.png": (64,64),
@@ -26,6 +28,38 @@ FILES = {
 "graphics/object_events/pics/people/red_item.png": (144,32),
 "graphics/object_events/pics/people/red_vs_seeker_bike.png": (192,32),
 }
+# Audit each front portrait referenced by a campaign map's trainer scripts.
+trainer_data = (ROOT / "src/data/trainers.h").read_text()
+trainer_pictures = dict(re.findall(
+    r"\[(TRAINER_[A-Z0-9_]+)\]\s*=\s*\{[^}]*?\.trainerPic\s*=\s*TRAINER_PIC_(\w+)",
+    trainer_data, re.S,
+))
+campaign = {trainer_pictures[trainer]
+            for script in (ROOT / "data/maps").glob("*/scripts.inc")
+            for trainer in re.findall(r"\bTRAINER_[A-Z0-9_]+\b", script.read_text())
+            if trainer in trainer_pictures}
+facility_pictures = dict(re.findall(
+    r"\[(FACILITY_CLASS_\w+)\]\s*=\s*TRAINER_PIC_(\w+)",
+    (ROOT / "src/data/pokemon/trainer_class_lookups.h").read_text(),
+))
+tower = {facility_pictures[facility]
+         for facility in re.findall(
+             r"\.facilityClass\s*=\s*(FACILITY_CLASS_\w+)",
+             (ROOT / "src/trainer_tower_sets.c").read_text(),
+         )}
+tables = (ROOT / "src/data/trainer_graphics/front_pic_tables.h").read_text()
+graphics = (ROOT / "src/data/graphics/trainers.h").read_text()
+palette_paths = {}
+for tag in sorted(campaign | tower | {"RED", "LEAF"}):
+    pic_symbol = re.search(r"TRAINER_SPRITE\(" + tag + r", (\w+),", tables)[1]
+    pal_symbol = re.search(r"TRAINER_PAL\(" + tag + r", (\w+)\)", tables)[1]
+    png = re.search(r'\b' + pic_symbol + r'\[\].*?"([^"]+)\.4bpp\.lz"', graphics)[1] + ".png"
+    pal = re.search(r'\b' + pal_symbol + r'\[\].*?"([^"]+)\.gbapal\.lz"', graphics)[1] + ".pal"
+    FILES[png] = (64, 64)
+    palette_paths[png] = pal
+
+for protagonist in ("red", "leaf"):
+    palette_paths[f"graphics/trainers/back_pics/{protagonist}_back_pic.png"] = f"graphics/trainers/palettes/{protagonist}_back_pic.pal"
 failures=0
 for name,expected in FILES.items():
     try:
@@ -70,6 +104,12 @@ for name,expected in FILES.items():
                 assert actual_rgb == rgb, f"Oak palette mismatch at color {i}: {actual_rgb} vs {rgb}"
         else:
             assert len(palette)//3<=16, "too many colors for 4bpp"
+            if name in palette_paths:
+                assert bit_depth == 4, "battle portrait must use 4bpp indexed pixels"
+                pal = (ROOT / palette_paths[name]).read_text().splitlines()
+                assert pal[:3] == ["JASC-PAL", "0100", "16"], "battle palette must have 16 colors"
+                assert bytes(int(channel) for line in pal[3:] for channel in line.split()) == palette, "PNG and runtime palettes differ"
+
         print("OK  ",name, f"{w}x{h}")
     except Exception as exc:
         failures+=1
