@@ -339,8 +339,128 @@ static const u32 *const sUnused_Tilemaps[] = {
     sUnused_Tilemap6,
 };
 
+#define KEYSTROKE_DELSAVE (B_BUTTON | SELECT_BUTTON | DPAD_UP)
+#define KEYSTROKE_BERRY_FIX (B_BUTTON | SELECT_BUTTON)
+
+#if defined(FIRERED)
+#define DMV_TITLE_PAGE 0x0010
+#define DMV_SKYLINE_FRAMES 132
+
+static const u16 sDmvOpeningPalette[] = INCBIN_U16("graphics/title_screen/dmv/colors.bin");
+static const u32 sDmvOpeningSkyline[] = INCBIN_U32("graphics/title_screen/dmv/skyline.bin.lz");
+static const u32 sDmvOpeningTitle[] = INCBIN_U32("graphics/title_screen/dmv/title.bin.lz");
+
+static EWRAM_DATA u16 sDmvOpeningFrame = 0;
+static EWRAM_DATA bool8 sDmvTitleVisible = FALSE;
+
+static void SetDmvOpeningZoom(u16 scale)
+{
+    SetGpuReg(REG_OFFSET_BG2PA, scale);
+    SetGpuReg(REG_OFFSET_BG2PD, scale);
+    SetGpuReg(REG_OFFSET_BG2X_L, (256 - scale) * (DISPLAY_WIDTH / 2));
+    SetGpuReg(REG_OFFSET_BG2Y_L, (256 - scale) * (DISPLAY_HEIGHT / 2));
+}
+
+static void CB2_DmvTitleOpenMenu(void)
+{
+    if (UpdatePaletteFade())
+        return;
+
+    SeedRngAndSetTrainerId();
+    SetSaveBlocksPointers();
+    ResetMenuAndMonGlobals();
+    Save_ResetSaveCounters();
+    LoadGameSave(SAVE_NORMAL);
+    if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_INVALID)
+        Sav2_ClearSetDefault();
+    SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
+    InitHeap(gHeap, HEAP_SIZE);
+    SetMainCallback2(CB2_InitMainMenu);
+}
+
+static void ShowDmvTitle(void)
+{
+    sDmvTitleVisible = TRUE;
+    SetDmvOpeningZoom(256);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_4 | DISPCNT_BG2_ON | DMV_TITLE_PAGE);
+    SetGpuReg(REG_OFFSET_BLDY, 0);
+}
+
+static void CB2_DmvOpeningRun(void)
+{
+    if (!sDmvTitleVisible)
+    {
+        if (JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON) || ++sDmvOpeningFrame >= DMV_SKYLINE_FRAMES)
+            ShowDmvTitle();
+        else
+        {
+            SetDmvOpeningZoom(222 + 34 * sDmvOpeningFrame / DMV_SKYLINE_FRAMES);
+            SetGpuReg(REG_OFFSET_BLDY, sDmvOpeningFrame < 32 ? 16 - sDmvOpeningFrame / 2 : 0);
+        }
+        return;
+    }
+
+    if (JOY_HELD(KEYSTROKE_DELSAVE) == KEYSTROKE_DELSAVE)
+    {
+        FadeOutBGM(4);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        SetMainCallback2(CB2_FadeOutTransitionToSaveClearScreen);
+    }
+#if REVISION < 0xA
+    else if (JOY_HELD(KEYSTROKE_BERRY_FIX) == KEYSTROKE_BERRY_FIX)
+    {
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        SetMainCallback2(CB2_FadeOutTransitionToBerryFix);
+    }
+#endif
+    else if (JOY_NEW(A_BUTTON | START_BUTTON))
+    {
+        FadeOutBGM(4);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        SetMainCallback2(CB2_DmvTitleOpenMenu);
+    }
+}
+
+static void InitDmvOpening(void)
+{
+    SetVBlankCallback(NULL);
+    REG_DISPCNT = DISPCNT_FORCED_BLANK;
+    StartTimer1();
+    InitHeap(gHeap, HEAP_SIZE);
+    ResetTasks();
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    ResetPaletteFade();
+    ScanlineEffect_Stop();
+    sTitleScreenTimerTaskId = TASK_NONE;
+    sDmvOpeningFrame = 0;
+    sDmvTitleVisible = FALSE;
+
+    LZ77UnCompVram(sDmvOpeningSkyline, (void *)VRAM);
+    LZ77UnCompVram(sDmvOpeningTitle, (void *)(VRAM + 0xA000));
+    LoadPalette(sDmvOpeningPalette, 0, sizeof(sDmvOpeningPalette));
+    TransferPlttBuffer();
+    SetGpuReg(REG_OFFSET_BG2CNT, 0);
+    SetGpuReg(REG_OFFSET_BG2PB, 0);
+    SetGpuReg(REG_OFFSET_BG2PC, 0);
+    SetGpuReg(REG_OFFSET_BG2X_H, 0);
+    SetGpuReg(REG_OFFSET_BG2Y_H, 0);
+    SetDmvOpeningZoom(222);
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_DARKEN);
+    SetGpuReg(REG_OFFSET_BLDY, 16);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_4 | DISPCNT_BG2_ON);
+    SetVBlankCallback(VBlankCB);
+    SetMainCallback2(CB2_DmvOpeningRun);
+    m4aSongNumStart(MUS_DMV_OPENING);
+}
+#endif
+
 void CB2_InitTitleScreen(void)
 {
+#if defined(FIRERED)
+    InitDmvOpening();
+    return;
+#endif
     switch (gMain.state)
     {
     default:
@@ -607,8 +727,6 @@ static void SetTitleScreenScene_FadeIn(s16 *data)
     }
 }
 
-#define KEYSTROKE_DELSAVE (B_BUTTON | SELECT_BUTTON | DPAD_UP)
-#define KEYSTROKE_BERRY_FIX (B_BUTTON | SELECT_BUTTON)
 
 static void SetTitleScreenScene_Run(s16 *data)
 {

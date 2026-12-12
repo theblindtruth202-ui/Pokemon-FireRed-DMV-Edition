@@ -898,7 +898,13 @@ static void VBlankCB_Copyright(void)
 static void CB2_WaitFadeBeforeSetUpIntro(void)
 {
     if (!UpdatePaletteFade())
+    {
+#ifdef FIRERED
+        SetMainCallback2(CB2_InitTitleScreen);
+#else
         SetMainCallback2(CB2_SetUpIntro);
+#endif
+    }
 }
 
 static void LoadCopyrightGraphics(u16 charBase, u16 screenBase, u16 palOffset)
